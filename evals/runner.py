@@ -106,7 +106,7 @@ def main() -> None:
     if args.with_llm:
         from shared.llm import build_text_llm
 
-        guard = GuardAgent(llm=build_text_llm())
+        guard = GuardAgent(llm=build_text_llm(json_mode=True))
 
     summary = run_guard_eval(guard=guard, include_llm_cases=args.with_llm)
     print(

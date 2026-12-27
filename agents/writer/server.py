@@ -10,7 +10,7 @@ from shared.schemas import AuditReport
 
 
 def _handle(payload: dict) -> dict:
-    agent = WriterAgent(llm=build_text_llm(), prompt_name=str(payload.get("prompt_name", "writer_v1")))
+    agent = WriterAgent(llm=build_text_llm(json_mode=False), prompt_name=str(payload.get("prompt_name", "writer_v1")))
     draft = agent.write(
         page=str(payload["page"]),
         page_html=str(payload["page_html"]),

@@ -36,12 +36,13 @@ def main() -> None:
     else:
         raise SystemExit("Pass either --page <path> or --all-treatment.")
 
-    llm = build_text_llm()
+    json_llm = build_text_llm(json_mode=True)
+    writer_llm = build_text_llm(json_mode=False)
     orchestrator = CiteMeOrchestrator(
-        auditor=AuditorAgent(llm=llm),
-        writer=WriterAgent(llm=llm, prompt_name=args.writer_prompt),
-        guard=GuardAgent(llm=llm),
-        judge=JudgeAgent(llm=llm),
+        auditor=AuditorAgent(llm=json_llm),
+        writer=WriterAgent(llm=writer_llm, prompt_name=args.writer_prompt),
+        guard=GuardAgent(llm=json_llm),
+        judge=JudgeAgent(llm=json_llm),
         max_retries=settings.max_retries,
     )
 

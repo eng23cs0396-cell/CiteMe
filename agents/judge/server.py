@@ -10,7 +10,7 @@ from shared.schemas import AuditReport, Draft
 
 
 def _handle(payload: dict) -> dict:
-    agent = JudgeAgent(llm=build_text_llm(), prompt_name=str(payload.get("prompt_name", "judge_v1")))
+    agent = JudgeAgent(llm=build_text_llm(json_mode=True), prompt_name=str(payload.get("prompt_name", "judge_v1")))
     score = agent.score(
         draft=Draft.model_validate(payload["draft"]),
         audit=AuditReport.model_validate(payload["audit"]),

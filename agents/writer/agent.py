@@ -2,9 +2,46 @@
 
 from __future__ import annotations
 
+import re
+
 from shared.llm import TextLLM, extract_json_object
 from shared.prompts import load_prompt
 from shared.schemas import AuditReport, Draft
+
+_DELIM_RE = re.compile(
+    r"===HTML===\s*(?P<html>.*?)\s*===SUMMARY===\s*(?P<summary>.*?)\s*===FACT_IDS===\s*(?P<facts>.*)",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def _strip_code_fence(text: str) -> str:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    return cleaned.strip()
+
+
+def _parse_writer_output(raw: str) -> tuple[str, str, list[str]]:
+    """Parse delimited sections (preferred for HTML) with JSON fallback for compatibility."""
+    match = _DELIM_RE.search(raw)
+    if match:
+        html = _strip_code_fence(match.group("html"))
+        summary = match.group("summary").strip()
+        raw_facts = match.group("facts").strip()
+        fact_ids = [
+            item.strip(" -*\t`'\"")
+            for item in re.split(r"[,\n]+", raw_facts)
+            if item.strip(" -*\t`'\"")
+        ]
+        return html, summary, fact_ids
+
+    parsed = extract_json_object(raw)
+    return (
+        str(parsed.get("proposed_html", "")).strip(),
+        str(parsed.get("change_summary", "")).strip(),
+        [str(fid) for fid in parsed.get("supporting_fact_ids", [])],
+    )
 
 
 class WriterAgent:
@@ -34,11 +71,11 @@ class WriterAgent:
             page_html=page_html,
         )
         raw = self._llm.generate(prompt)
-        parsed = extract_json_object(raw)
+        proposed_html, change_summary, fact_ids = _parse_writer_output(raw)
         return Draft(
             page=page,
-            proposed_html=str(parsed.get("proposed_html", "")).strip(),
-            change_summary=str(parsed.get("change_summary", "")).strip(),
-            supporting_fact_ids=[str(fid) for fid in parsed.get("supporting_fact_ids", [])],
+            proposed_html=proposed_html,
+            change_summary=change_summary,
+            supporting_fact_ids=fact_ids,
             prompt_version=prompt_version,
         )
