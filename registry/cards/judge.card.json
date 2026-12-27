@@ -1,0 +1,10 @@
+{
+  "name": "judge",
+  "description": "Scores HTML drafts across accuracy, directness, completeness, brand tone, and readability.",
+  "version": "1.0.0",
+  "protocolVersion": "1.0",
+  "url": "http://127.0.0.1:8105",
+  "skills": [
+    {"id": "score_draft", "name": "Score Draft Against Rubric"}
+  ]
+}

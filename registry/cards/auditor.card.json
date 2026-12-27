@@ -1,0 +1,10 @@
+{
+  "name": "auditor",
+  "description": "Runs deterministic technical SEO checks and LLM AEO answer-gap analysis.",
+  "version": "1.0.0",
+  "protocolVersion": "1.0",
+  "url": "http://127.0.0.1:8102",
+  "skills": [
+    {"id": "audit_page", "name": "Audit HTML Page for SEO and AEO Gaps"}
+  ]
+}

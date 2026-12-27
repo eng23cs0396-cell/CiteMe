@@ -1,0 +1,10 @@
+{
+  "name": "writer",
+  "description": "Drafts fact-sheet-grounded HTML improvements addressing SEO issues and AEO gaps.",
+  "version": "1.0.0",
+  "protocolVersion": "1.0",
+  "url": "http://127.0.0.1:8103",
+  "skills": [
+    {"id": "write_draft", "name": "Draft Grounded Page Improvement"}
+  ]
+}

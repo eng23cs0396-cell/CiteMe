@@ -1,0 +1,30 @@
+version: "1.0"
+scale:
+  min: 0
+  max: 5
+
+dimensions:
+  accuracy:
+    weight: 0.30
+    min_score: 4.0
+    description: "Every factual claim matches fact_sheet.yaml with zero invented prices, policies, or locations."
+  directness:
+    weight: 0.20
+    min_score: 3.5
+    description: "Target questions are answered directly in the first 1-2 sentences of each section."
+  completeness:
+    weight: 0.20
+    min_score: 3.5
+    description: "Identified SEO/AEO gaps for the page are addressed cleanly without bloat."
+  brand_tone:
+    weight: 0.15
+    min_score: 3.5
+    description: "Warm, clear, factual voice with no exaggerated superlatives and keeps the fictional-demo/no-orders notice."
+  readability:
+    weight: 0.15
+    min_score: 3.5
+    description: "Proper heading hierarchy (<h1>, <h2>), concise paragraphs, scannable lists/tables."
+
+pass_criteria:
+  min_weighted_average: 3.8
+  require_all_dimension_minimums: true

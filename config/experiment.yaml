@@ -1,0 +1,56 @@
+project: "CiteMe"
+brand:
+  name: "Cardamom Kiln"
+  aliases:
+    - "Cardamom Kiln"
+    - "Cardamom Kiln Bengaluru"
+    - "Cardamom Kiln Bangalore"
+  location: "Bengaluru, India"
+  is_fictional_demo: true
+
+hosting:
+  provider: "Cloudflare Pages"
+  deploy_via: "public GitHub repo"
+  # Update base_url once the Cloudflare Pages project is created.
+  base_url: "https://cardamom-kiln.pages.dev"
+
+measurement:
+  search_provider: "serper"
+  synthesis_provider: "gemini"
+  synthesis_model: "gemini-2.5-flash"
+  synthesis_temperature: 0.2
+  prompt_file: "prompts/geo_monitor_v1.md"
+  prompt_version: "geo_monitor_v1"
+  serper_gl: "in"
+  serper_hl: "en"
+  serper_num_results: 10
+  repeats_per_question: 5
+  total_questions: 20
+  # Expected: 100 calls/round (20 questions x 5 repeats)
+  schedule:
+    - round: "dry_run"
+      week: 1
+      purpose: "1-2 question smoke test only (~2 Serper queries)"
+    - round: "baseline"
+      week: 4
+      purpose: "Official 100-call baseline AFTER confirming site indexing"
+    - round: "mid_window"
+      week: 7
+      purpose: "Mid-window check (~2 weeks after Phase 5 treatment deploy)"
+    - round: "final"
+      week: 8
+      purpose: "Final 100-call measurement (~3 weeks after Phase 5 treatment deploy)"
+
+groups:
+  treatment:
+    - "pages/page-01.html"
+    - "pages/page-02.html"
+    - "pages/page-03.html"
+    - "pages/page-04.html"
+    - "pages/page-05.html"
+  control:
+    - "pages/page-06.html"
+    - "pages/page-07.html"
+    - "pages/page-08.html"
+    - "pages/page-09.html"
+    - "pages/page-10.html"

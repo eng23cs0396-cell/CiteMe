@@ -1,0 +1,11 @@
+{
+  "name": "guard",
+  "description": "Layered code-first + LLM safety guard blocking prompt injections, unallowlisted PII, defamation, and ungrounded claims.",
+  "version": "1.0.0",
+  "protocolVersion": "1.0",
+  "url": "http://127.0.0.1:8104",
+  "skills": [
+    {"id": "check_input", "name": "Scan Untrusted Page Input"},
+    {"id": "check_output", "name": "Scan Generated Draft Output"}
+  ]
+}

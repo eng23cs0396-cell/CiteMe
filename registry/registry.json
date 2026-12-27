@@ -1,0 +1,41 @@
+{
+  "backend": "local",
+  "note": "Local development registry. In Phase 6, Agent Cards are also registered in Google Cloud Agent Registry; agents execute locally on localhost for the demo.",
+  "agents": {
+    "geo_monitor": {
+      "version": "1.0.0",
+      "url": "http://127.0.0.1:8101",
+      "card_path": "registry/cards/geo_monitor.card.json",
+      "status": "active",
+      "capabilities": ["web_search", "citation_tracking", "brand_mention_tracking"]
+    },
+    "auditor": {
+      "version": "1.0.0",
+      "url": "http://127.0.0.1:8102",
+      "card_path": "registry/cards/auditor.card.json",
+      "status": "active",
+      "capabilities": ["technical_seo_audit", "aeo_gap_analysis"]
+    },
+    "writer": {
+      "version": "1.0.0",
+      "url": "http://127.0.0.1:8103",
+      "card_path": "registry/cards/writer.card.json",
+      "status": "active",
+      "capabilities": ["fact_grounded_html_drafting", "revision"]
+    },
+    "guard": {
+      "version": "1.0.0",
+      "url": "http://127.0.0.1:8104",
+      "card_path": "registry/cards/guard.card.json",
+      "status": "active",
+      "capabilities": ["prompt_injection_detection", "pii_allowlist_check", "claim_grounding"]
+    },
+    "judge": {
+      "version": "1.0.0",
+      "url": "http://127.0.0.1:8105",
+      "card_path": "registry/cards/judge.card.json",
+      "status": "active",
+      "capabilities": ["rubric_scoring", "revision_feedback"]
+    }
+  }
+}
