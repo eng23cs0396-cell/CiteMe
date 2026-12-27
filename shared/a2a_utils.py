@@ -1,58 +1,72 @@
-"""Lightweight local A2A HTTP/JSON helpers (stdlib server + httpx client)."""
+"""Real A2A Protocol v1.0 server/client built on Google ADK `to_a2a()` + `a2a-sdk` + `uvicorn`."""
 
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import uuid
+from collections.abc import AsyncGenerator, Callable
 from pathlib import Path
 from typing import Any
 
 import httpx
+import uvicorn
+from google.adk.a2a.utils.agent_to_a2a import to_a2a
+from google.adk.agents import BaseAgent
+from google.adk.agents.invocation_context import InvocationContext
+from google.adk.events import Event, EventActions
+from google.genai import types
+from pydantic import ConfigDict
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+from starlette.routing import Route
+
+A2A_VERSION_HEADER = {"A2A-Version": "1.0"}
 
 
-def make_a2a_handler(
+class _TaskAdkAgent(BaseAgent):
+    """Wraps a CiteMe agent callable as a genuine ADK `BaseAgent` for `to_a2a()`."""
+
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+    task_fn: Callable[[dict[str, Any]], dict[str, Any]]
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        raw_text = ""
+        if ctx.user_content and ctx.user_content.parts:
+            raw_text = ctx.user_content.parts[0].text or ""
+        payload = json.loads(raw_text) if raw_text.strip().startswith("{") else {"raw": raw_text}
+        result = self.task_fn(payload)
+        yield Event(
+            author=self.name,
+            content=types.Content(
+                role="model",
+                parts=[types.Part.from_text(text=json.dumps(result))],
+            ),
+            actions=EventActions(escalate=True),
+        )
+
+
+def build_a2a_app(
     *,
+    host: str = "127.0.0.1",
+    port: int,
     card_path: Path,
     task_fn: Callable[[dict[str, Any]], dict[str, Any]],
-) -> type[BaseHTTPRequestHandler]:
-    """Build an HTTP handler exposing `/.well-known/agent.json`, `/health`, and `/a2a/task`."""
-    card_bytes = card_path.read_bytes()
+) -> Starlette:
+    """Create a real ADK `to_a2a()` Starlette app serving A2A Protocol v1.0 JSON-RPC."""
+    card = json.loads(card_path.read_text(encoding="utf-8"))
+    adk_agent = _TaskAdkAgent(
+        name=str(card["name"]),
+        description=str(card.get("description", "")),
+        task_fn=task_fn,
+    )
+    app = to_a2a(adk_agent, host=host, port=port, protocol="http")
 
-    class _Handler(BaseHTTPRequestHandler):
-        def _send_json(self, code: int, payload: bytes | dict[str, Any]) -> None:
-            body = payload if isinstance(payload, bytes) else json.dumps(payload).encode("utf-8")
-            self.send_response(code)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+    async def _health(_request: Request) -> JSONResponse:
+        return JSONResponse({"status": "ok", "agent": card["name"], "version": card["version"]})
 
-        def do_GET(self) -> None:
-            if self.path == "/health":
-                self._send_json(200, {"status": "ok"})
-            elif self.path in {"/.well-known/agent.json", "/.well-known/agent-card.json"}:
-                self._send_json(200, card_bytes)
-            else:
-                self._send_json(404, {"error": "not found"})
-
-        def do_POST(self) -> None:
-            if self.path != "/a2a/task":
-                self._send_json(404, {"error": "not found"})
-                return
-            length = int(self.headers.get("Content-Length", "0"))
-            raw = self.rfile.read(length) if length > 0 else b"{}"
-            try:
-                req = json.loads(raw.decode("utf-8"))
-                result = task_fn(req)
-                self._send_json(200, {"status": "completed", "result": result})
-            except Exception as exc:  # noqa: BLE001 - return structured A2A error payload
-                self._send_json(500, {"status": "failed", "error": f"{type(exc).__name__}: {exc}"})
-
-        def log_message(self, format: str, *args: Any) -> None:
-            return
-
-    return _Handler
+    app.routes.append(Route("/health", _health, methods=["GET"]))
+    return app
 
 
 def serve_a2a(
@@ -62,16 +76,51 @@ def serve_a2a(
     card_path: Path,
     task_fn: Callable[[dict[str, Any]], dict[str, Any]],
 ) -> None:
-    server = HTTPServer((host, port), make_a2a_handler(card_path=card_path, task_fn=task_fn))
-    print(f"Serving A2A agent from {card_path.name} at http://{host}:{port}")
-    server.serve_forever()
+    app = build_a2a_app(host=host, port=port, card_path=card_path, task_fn=task_fn)
+    print(f"Serving official A2A v1.0 agent ({card_path.name}) at http://{host}:{port}")
+    uvicorn.run(app, host=host, port=port, log_level="warning")
+
+
+def fetch_agent_card(base_url: str, *, timeout: float = 10.0) -> dict[str, Any]:
+    """Fetch the official A2A v1.0 Agent Card at `/.well-known/agent-card.json`."""
+    with httpx.Client(timeout=timeout) as client:
+        resp = client.get(f"{base_url.rstrip('/')}/.well-known/agent-card.json")
+        resp.raise_for_status()
+        return dict(resp.json())
 
 
 def call_a2a_task(base_url: str, payload: dict[str, Any], *, timeout: float = 30.0) -> dict[str, Any]:
+    """Invoke an A2A v1.0 JSON-RPC `SendMessage` task and parse its JSON artifact payload."""
+    rpc = {
+        "jsonrpc": "2.0",
+        "id": uuid.uuid4().hex[:8],
+        "method": "SendMessage",
+        "params": {
+            "message": {
+                "messageId": uuid.uuid4().hex,
+                "role": "ROLE_USER",
+                "parts": [{"text": json.dumps(payload)}],
+            }
+        },
+    }
     with httpx.Client(timeout=timeout) as client:
-        resp = client.post(f"{base_url.rstrip('/')}/a2a/task", json=payload)
+        resp = client.post(
+            f"{base_url.rstrip('/')}/",
+            json=rpc,
+            headers=A2A_VERSION_HEADER,
+        )
         resp.raise_for_status()
         data = resp.json()
-    if data.get("status") != "completed":
-        raise RuntimeError(f"A2A call failed: {data}")
-    return dict(data["result"])
+
+    if "error" in data:
+        raise RuntimeError(f"A2A JSON-RPC error: {data['error']}")
+    task = data.get("result", {}).get("task", {})
+    artifacts = task.get("artifacts", [])
+    if not artifacts:
+        raise RuntimeError(f"A2A task returned no artifacts: {data}")
+    parts = artifacts[0].get("parts", [])
+    text = parts[0].get("text", "") if parts else ""
+    parsed = json.loads(text)
+    if not isinstance(parsed, dict):
+        raise TypeError(f"Expected JSON object in A2A artifact, got {type(parsed).__name__}")
+    return parsed

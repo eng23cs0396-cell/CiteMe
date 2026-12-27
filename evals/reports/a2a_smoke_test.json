@@ -1,13 +1,16 @@
 {
   "script": "scripts/smoke_test_a2a.py",
-  "registry_backend": "local (Google Cloud Agent Registry pending billing/localhost check)",
+  "protocol": "Official A2A Protocol v1.0 JSON-RPC via google-adk 2.17.1 to_a2a() + a2a-sdk 1.4.1 + uvicorn",
+  "agent_card_endpoint": "/.well-known/agent-card.json",
+  "header": "A2A-Version: 1.0",
+  "registry_backend": "local registry/registry.json (Google Cloud Agent Registry NOT yet registered — pending billing/localhost check)",
   "execution_mode": "localhost on one machine (Cloud Run is a stretch goal)",
   "services_verified": [
-    {"name": "geo_monitor", "version": "1.0.0", "url": "http://127.0.0.1:8101", "health": 200},
-    {"name": "auditor", "version": "1.0.0", "url": "http://127.0.0.1:8102", "health": 200},
-    {"name": "writer", "version": "1.0.0", "url": "http://127.0.0.1:8103", "health": 200},
-    {"name": "guard", "version": "1.0.0", "url": "http://127.0.0.1:8104", "health": 200},
-    {"name": "judge", "version": "1.0.0", "url": "http://127.0.0.1:8105", "health": 200}
+    {"name": "geo_monitor", "version": "1.0.0", "url": "http://127.0.0.1:8101", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"},
+    {"name": "auditor", "version": "1.0.0", "url": "http://127.0.0.1:8102", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"},
+    {"name": "writer", "version": "1.0.0", "url": "http://127.0.0.1:8103", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"},
+    {"name": "guard", "version": "1.0.0", "url": "http://127.0.0.1:8104", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"},
+    {"name": "judge", "version": "1.0.0", "url": "http://127.0.0.1:8105", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
   ],
   "live_calls": {
     "guard_clean_allowed": true,

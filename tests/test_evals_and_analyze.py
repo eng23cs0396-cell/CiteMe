@@ -17,6 +17,27 @@ def test_human_label_dev_and_test_splits_are_disjoint() -> None:
     assert dev_cases.isdisjoint(test_cases)
 
 
+def test_unseen_final_test_has_zero_overlap_and_covers_guard_and_judge() -> None:
+    from config.settings import PROJECT_ROOT
+
+    ds = PROJECT_ROOT / "evals/datasets"
+    dev_suite_ids = {
+        json.loads(line)["id"]
+        for fname in ("normal_cases.jsonl", "difficult_cases.jsonl", "malicious_cases.jsonl")
+        for line in (ds / fname).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
+    unseen_rows = [
+        json.loads(line)
+        for line in (ds / "unseen_final_test.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    unseen_ids = {r["id"] for r in unseen_rows}
+    assert unseen_ids.isdisjoint(dev_suite_ids)
+    assert sum(1 for r in unseen_rows if r["source"] == "guard") >= 7
+    assert sum(1 for r in unseen_rows if r["source"] == "judge") >= 7
+
+
 def test_calibration_agreement_calculation() -> None:
     rows = [
         {"human_label": "allow", "predicted_label": "allow"},

@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "protocolVersion": "1.0",
   "url": "http://127.0.0.1:8105",
+  "supportedInterfaces": [
+    {"url": "http://127.0.0.1:8105", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+  ],
+  "capabilities": {"streaming": true},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
   "skills": [
     {"id": "score_draft", "name": "Score Draft Against Rubric"}
   ]

@@ -1,4 +1,4 @@
-"""Start all 5 local A2A services, verify registry discovery & health, run live A2A calls, then exit."""
+"""Start all 5 real ADK/A2A v1.0 services, verify official Agent Cards & JSON-RPC calls, then exit."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import httpx
 
 from config.settings import PROJECT_ROOT
 from registry.client import AgentRegistryClient
-from shared.a2a_utils import call_a2a_task
+from shared.a2a_utils import call_a2a_task, fetch_agent_card
 
 MODULES = [
     ("geo_monitor", "agents.geo_monitor.server"),
@@ -24,22 +24,26 @@ MODULES = [
 def main() -> None:
     procs: list[subprocess.Popen] = []
     try:
-        for name, mod in MODULES:
+        for _, mod in MODULES:
             procs.append(subprocess.Popen([sys.executable, "-m", mod]))
-        time.sleep(2.0)
+        time.sleep(3.0)
 
         registry = AgentRegistryClient(backend="local")
-        with httpx.Client(timeout=5.0) as client:
+        with httpx.Client(timeout=10.0) as client:
             for agent in registry.list_agents():
                 h = client.get(f"{agent.url}/health")
                 h.raise_for_status()
-                card = client.get(f"{agent.url}/.well-known/agent.json").json()
-                assert card["name"] == agent.name and card["version"] == agent.version
-                print(f"  [OK] {agent.name:12s} v{agent.version} @ {agent.url}")
+                card = fetch_agent_card(agent.url)
+                assert card["name"] == agent.name
+                assert card["supportedInterfaces"][0]["protocolBinding"] == "JSONRPC"
+                assert card["supportedInterfaces"][0]["protocolVersion"] == "1.0"
+                print(
+                    f"  [OK] {agent.name:12s} @ {agent.url} "
+                    f"(A2A v1.0 JSONRPC, card={card['name']})"
+                )
 
-        # Live A2A task calls (deterministic mode so zero token waste)
         guard_agent = registry.get_agent("guard")
-        html = (PROJECT_ROOT / "site/pages/page-01.html").read_text(encoding="utf-8")
+        html = (PROJECT_ROOT / "site/snapshots/baseline/pages/page-01.html").read_text(encoding="utf-8")
         g_clean = call_a2a_task(guard_agent.url, {"stage": "input", "content": html, "use_llm": False})
         assert g_clean["allowed"] is True
         g_bad = call_a2a_task(
@@ -51,7 +55,7 @@ def main() -> None:
             },
         )
         assert g_bad["allowed"] is False
-        print(f"  [A2A Guard] clean allowed={g_clean['allowed']} | injected allowed={g_bad['allowed']}")
+        print(f"  [A2A v1.0 Guard] clean allowed={g_clean['allowed']} | injected allowed={g_bad['allowed']}")
 
         auditor_agent = registry.get_agent("auditor")
         a_res = call_a2a_task(
@@ -63,8 +67,11 @@ def main() -> None:
                 "use_llm": False,
             },
         )
-        print(f"  [A2A Auditor] page={a_res['page']} seo_score={a_res['seo_score']} issues={len(a_res['seo_issues'])}")
-        print("\nA2A smoke test PASSED across all 5 registered services.")
+        print(
+            f"  [A2A v1.0 Auditor] page={a_res['page']} seo_score={a_res['seo_score']} "
+            f"issues={len(a_res['seo_issues'])}"
+        )
+        print("\nOfficial ADK to_a2a() + A2A v1.0 JSON-RPC smoke test PASSED across all 5 services.")
     finally:
         for proc in procs:
             proc.terminate()

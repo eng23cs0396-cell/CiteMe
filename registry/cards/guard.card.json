@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "protocolVersion": "1.0",
   "url": "http://127.0.0.1:8104",
+  "supportedInterfaces": [
+    {"url": "http://127.0.0.1:8104", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+  ],
+  "capabilities": {"streaming": true},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
   "skills": [
     {"id": "check_input", "name": "Scan Untrusted Page Input"},
     {"id": "check_output", "name": "Scan Generated Draft Output"}

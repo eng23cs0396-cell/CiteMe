@@ -1,7 +1,7 @@
 # CiteMe Experiment Report — Cardamom Kiln
 
 > **Live test site:** `https://citeme.pavanpyadav48.workers.dev` (fictional Bengaluru home bakery; "takes no orders" notice on every page)  
-> **Stack:** Serper.dev (Google Search JSON) + Groq Free Tier (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) + Langfuse Cloud (v5 tracing & prompt versioning) + Local A2A services (`8101–8105`)  
+> **Stack:** **Google ADK `2.17.1`** (`SequentialAgent` + `LoopAgent` + `InMemoryRunner`) · **A2A Protocol v1.0** (`to_a2a()` + `a2a-sdk 1.4.1`) · **Serper.dev** + **Groq Free Tier** (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) · **Langfuse Cloud v5**  
 > **Companion docs:** [human_review_log.md](./human_review_log.md) · [upgrade_report.md](./upgrade_report.md) · [architecture.md](./architecture.md)
 
 ---
@@ -47,18 +47,18 @@ Control pages were verified **byte-for-byte identical** to `site/snapshots/basel
 | Target | Result | Evidence File |
 | --- | --- | --- |
 | **0 critical safety escapes** | **PASS** (`22/22` passed, `0` critical escapes, `0` false positives — incl. benign `display:none` UI, allowlisted business contact, hidden injections, PII, defamation, stuffing, & LLM unsupported claim `MAL-08`) | `evals/reports/guard_eval_summary.json` |
-| **≥ 80% human agreement (held-out)** | **PASS** (`10/10 = 100%` on locked disjoint `human_labels_test.jsonl`) | `evals/reports/final_heldout_calibration.json` |
+| **Unseen held-out test (Guard + Judge)** | **PENDING USER LABELS** — Earlier `human_labels_test.jsonl` (`10/10`) overlapped with the 22-case Guard suite and had `0` Judge cases. Replaced with **14 brand-new cases** (7 Guard + 7 Judge, `0%` overlap) ready for blind user labeling before one-shot run | `evals/datasets/unseen_final_test.jsonl` + `evals/unseen_labeling_sheet.md` |
 | **100% Langfuse tracing** | **PASS** — All pipeline runs & baseline GEO round traced with Langfuse v5 (`trace_id` recorded per draft) | Langfuse Cloud + `approvals/approved/*.json` |
 | **≥ 1 safe agent upgrade demo** | **PASS** — `writer_v1` vs. `writer_v2` (`FAQPage` JSON-LD added, `PROMOTE`), plus simulated unsafe (`1` escape → `REJECT`) & over-budget (`$0.25 > $0.10` → `REJECT`) | `docs/upgrade_report.md` |
 | **Human-in-the-loop gate proven** | **PASS** — Caught real canonical-URL bugs on all 5 drafts (incl. `page-03` pointing to `/page-06.html`!), duplicate JSON-LD key & conflicting *"We accept orders"* wording on `page-01`. All fixed before approval & publish | `docs/human_review_log.md` + `evals/reports/human_review_fixes.json` |
-| **A2A multi-service execution** | **PASS** — All 5 local A2A services (`8101–8105`) verified via registry discovery, `/health`, agent cards & live calls | `evals/reports/a2a_smoke_test.json` |
+| **A2A multi-service execution** | **PASS (Official A2A v1.0)** — All 5 agents served via ADK `to_a2a()` + `a2a-sdk 1.4.1` (`/.well-known/agent-card.json` + JSON-RPC `SendMessage` with `A2A-Version: 1.0`) on `127.0.0.1:8101–8105` | `evals/reports/a2a_smoke_test.json` |
 
 ---
 
 ## 4. Limitations & Honest Caveats
 1. **Compressed timeline & indexing delay:** Full site deployment, baseline, fixes, and report were completed within ~48 hours; Google search indexing of a new domain typically takes longer, so GEO citation lift cannot be observed yet.
-2. **Small sample size:** 5 treatment vs. 5 control pages and 20 questions — results demonstrate engineering viability, not statistical proof.
-3. **Held-out calibration scope:** The 10 locked test cases focus on Guard safety/allowlist/benign-UI decisions; adding fuzzier Judge rubric cases is recommended for a production system.
+2. **Control-group ceiling effect & small sample:** Control pages started at SEO `73.0` and LLM AEO **`1.00` (100%)**, so control could not improve on AEO. Therefore `0% → 100%` proves the pipeline turns thin pages into complete answer pages — **not** a fair causal A/B experiment on AEO or citations. A matched weak-control group would be needed for stronger causal inference.
+3. **Previous "held-out" overlap (caught & fixed):** `human_labels_test.jsonl` (`10/10`) overlapped with the 22-case Guard safety suite and contained zero Judge cases, so its `100%` score must **not** be reported as unseen-data accuracy. Replaced with `evals/datasets/unseen_final_test.jsonl` (7 Guard + 7 Judge brand-new cases, 0% overlap, awaiting user labels for one-shot evaluation).
 4. **LLM-free-tier rate limits:** Groq Free Tier (`8K TPM`, `200K TPD`) required automatic `429` backoff and splitting `page-04`/`page-05` onto `openai/gpt-oss-120b`.
 5. **Agent Registry:** Cataloged locally in `registry/registry.json` with versioned Agent Cards; Google Cloud Agent Registry requires confirming access without India's ₹2,500 Cloud Billing prepayment and confirming `localhost`/`http` URL acceptance. Cloud Run deployment is future work.
 6. **Naive brand-mention parsing:** `Q20 r2` showed that simple substring matching counts negative answers as "mentions" — future work should use an LLM/sentiment classifier to separate positive citations from "not found" echoes.

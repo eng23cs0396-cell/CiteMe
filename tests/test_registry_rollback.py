@@ -1,25 +1,29 @@
-"""Tests for Agent Registry discovery, version pinning, rollback, and local A2A handler."""
+"""Tests for Agent Registry discovery, version pinning, rollback, and real ADK/A2A v1.0 server."""
 
 from __future__ import annotations
 
 import json
 import threading
-from http.server import HTTPServer
+import time
 from pathlib import Path
 
 import httpx
 import pytest
+import uvicorn
 
 from config.settings import PROJECT_ROOT
 from registry.client import AgentRegistryClient
 from registry.gcp_sync import validate_cards
-from shared.a2a_utils import call_a2a_task, make_a2a_handler
+from shared.a2a_utils import build_a2a_app, call_a2a_task, fetch_agent_card
 
 
 def test_all_five_agent_cards_valid() -> None:
     cards = validate_cards()
     names = {c["name"] for _, c in cards}
     assert names == {"geo_monitor", "auditor", "writer", "guard", "judge"}
+    for _, card in cards:
+        assert card["protocolVersion"] == "1.0"
+        assert card["supportedInterfaces"][0]["protocolBinding"] == "JSONRPC"
 
 
 def test_registry_discovery_pinning_and_rollback(tmp_path: Path) -> None:
@@ -41,23 +45,32 @@ def test_registry_discovery_pinning_and_rollback(tmp_path: Path) -> None:
     assert rolled_back.version == "1.0.0"
 
 
-def test_local_a2a_server_health_card_and_task() -> None:
+def test_real_adk_to_a2a_v1_server_and_jsonrpc_client() -> None:
     card_path = PROJECT_ROOT / "registry/cards/auditor.card.json"
-    handler = make_a2a_handler(
+    app = build_a2a_app(
+        host="127.0.0.1",
+        port=18102,
         card_path=card_path,
         task_fn=lambda req: {"echo": req["msg"]},
     )
-    server = HTTPServer(("127.0.0.1", 0), handler)
-    port = server.server_address[1]
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    config = uvicorn.Config(app, host="127.0.0.1", port=18102, log_level="error")
+    server = uvicorn.Server(config)
+    thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
     try:
-        base = f"http://127.0.0.1:{port}"
+        base = "http://127.0.0.1:18102"
+        for _ in range(50):
+            try:
+                if httpx.get(f"{base}/health", timeout=1.0).status_code == 200:
+                    break
+            except httpx.HTTPError:
+                time.sleep(0.1)
         assert httpx.get(f"{base}/health", timeout=5.0).status_code == 200
-        card = httpx.get(f"{base}/.well-known/agent.json", timeout=5.0).json()
+        card = fetch_agent_card(base)
         assert card["name"] == "auditor"
-        res = call_a2a_task(base, {"msg": "hello"})
-        assert res == {"echo": "hello"}
+        assert card["supportedInterfaces"][0]["protocolVersion"] == "1.0"
+        res = call_a2a_task(base, {"msg": "hello_a2a_v1"})
+        assert res == {"echo": "hello_a2a_v1"}
     finally:
-        server.shutdown()
-        server.server_close()
+        server.should_exit = True
+        thread.join(timeout=5)
