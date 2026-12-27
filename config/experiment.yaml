@@ -12,7 +12,7 @@ hosting:
   provider: "Cloudflare Pages"
   deploy_via: "public GitHub repo"
   # Update base_url once the Cloudflare Pages project is created.
-  base_url: "https://cardamom-kiln.pages.dev"
+  base_url: "https://citeme.pavanpyadav48.workers.dev"
 
 measurement:
   search_provider: "serper"

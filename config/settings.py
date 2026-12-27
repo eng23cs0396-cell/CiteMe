@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     langfuse_host: str = "https://cloud.langfuse.com"
 
     # Public test site
-    site_base_url: str = "https://cardamom-kiln.pages.dev"
+    site_base_url: str = "https://citeme.pavanpyadav48.workers.dev"
 
     # Registry backend (Phase 6)
     registry_backend: str = "local"

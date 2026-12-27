@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cardamom-kiln.pages.dev/sitemap.xml
+Sitemap: https://citeme.pavanpyadav48.workers.dev/sitemap.xml

@@ -21,7 +21,7 @@ public_contact_allowlist:
   phones:
     - "+91 00000 00000"
   domains:
-    - "cardamom-kiln.pages.dev"
+    - "citeme.pavanpyadav48.workers.dev"
 
 facts:
   - id: "lead_time_custom"
