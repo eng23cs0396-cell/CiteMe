@@ -1,0 +1,21 @@
+{
+  "run_id": "dry_run_20261227T053745Z_b0d9f0",
+  "round_tag": "dry_run",
+  "config_hash": "b0e83ee64456b980",
+  "site_base_url": "https://cardamom-kiln.pages.dev",
+  "search_provider": "serper",
+  "synthesis_model": "openai/gpt-oss-20b",
+  "synthesis_temperature": 0.2,
+  "prompt_version": "geo_monitor_v1",
+  "questions_count": 2,
+  "repeats_per_question": 1,
+  "total_calls": 2,
+  "started_at": "2026-12-27T05:37:46.196343+00:00",
+  "finished_at": "2026-12-27T05:37:52.585439+00:00",
+  "summary": {
+    "records_written": 2,
+    "errors": 0,
+    "site_citations": 0,
+    "brand_mentions": 0
+  }
+}

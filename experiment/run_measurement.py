@@ -13,7 +13,12 @@ from typing import Any
 import yaml
 
 from agents.geo_monitor.agent import GeoMonitorAgent
-from agents.geo_monitor.providers import GeminiSynthesisProvider, SerperSearchProvider
+from agents.geo_monitor.providers import (
+    GeminiSynthesisProvider,
+    GroqSynthesisProvider,
+    SerperSearchProvider,
+    SynthesisProvider,
+)
 from config.settings import PROJECT_ROOT, get_settings
 from shared.tracing import TracingClient
 
@@ -62,7 +67,25 @@ def run_batch(
     prompt_path = PROJECT_ROOT / str(m_cfg.get("prompt_file", "prompts/geo_monitor_v1.md"))
     prompt_text = prompt_path.read_text(encoding="utf-8")
     site_base_url = settings.site_base_url or str(exp_cfg["hosting"]["base_url"])
-    model_id = settings.gemini_model or str(m_cfg.get("synthesis_model", "gemini-2.5-flash"))
+    provider_name = settings.llm_provider.strip().lower()
+    temperature = float(m_cfg.get("synthesis_temperature", 0.2))
+    if provider_name == "groq":
+        model_id = settings.groq_model or str(m_cfg.get("synthesis_model", "openai/gpt-oss-20b"))
+        synthesis_provider: SynthesisProvider = GroqSynthesisProvider(
+            api_key=settings.groq_api_key,
+            model=model_id,
+            temperature=temperature,
+        )
+    elif provider_name == "gemini":
+        model_id = settings.gemini_model or str(m_cfg.get("synthesis_model", "gemini-2.5-flash"))
+        synthesis_provider = GeminiSynthesisProvider(
+            api_key=settings.gemini_api_key,
+            model=model_id,
+            temperature=temperature,
+        )
+    else:
+        raise ValueError(f"Unsupported LLM_PROVIDER={settings.llm_provider!r}. Use 'groq' or 'gemini'.")
+
     brand_aliases = list(exp_cfg.get("brand", {}).get("aliases", ["Cardamom Kiln"]))
 
     config_hash = compute_config_hash(exp_cfg, prompt_text, site_base_url)
@@ -73,11 +96,6 @@ def run_batch(
         gl=str(m_cfg.get("serper_gl", settings.serper_gl)),
         hl=str(m_cfg.get("serper_hl", settings.serper_hl)),
         num_results=int(m_cfg.get("serper_num_results", settings.serper_num_results)),
-    )
-    synthesis_provider = GeminiSynthesisProvider(
-        api_key=settings.gemini_api_key,
-        model=model_id,
-        temperature=float(m_cfg.get("synthesis_temperature", 0.2)),
     )
     agent = GeoMonitorAgent(
         search_provider=search_provider,

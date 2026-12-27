@@ -12,7 +12,7 @@ from agents.judge.agent import JudgeAgent
 from agents.writer.agent import WriterAgent
 from config.settings import get_settings
 from orchestrator.graph import CiteMeOrchestrator
-from shared.llm import GeminiTextLLM
+from shared.llm import build_text_llm
 
 
 def main() -> None:
@@ -36,7 +36,7 @@ def main() -> None:
     else:
         raise SystemExit("Pass either --page <path> or --all-treatment.")
 
-    llm = GeminiTextLLM()
+    llm = build_text_llm()
     orchestrator = CiteMeOrchestrator(
         auditor=AuditorAgent(llm=llm),
         writer=WriterAgent(llm=llm, prompt_name=args.writer_prompt),

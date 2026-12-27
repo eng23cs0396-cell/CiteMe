@@ -16,8 +16,8 @@ hosting:
 
 measurement:
   search_provider: "serper"
-  synthesis_provider: "gemini"
-  synthesis_model: "gemini-2.5-flash"
+  synthesis_provider: "groq"
+  synthesis_model: "openai/gpt-oss-20b"
   synthesis_temperature: 0.2
   prompt_file: "prompts/geo_monitor_v1.md"
   prompt_version: "geo_monitor_v1"

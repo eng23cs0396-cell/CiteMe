@@ -99,14 +99,14 @@ def run_guard_eval(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run CiteMe automated Guard eval suite.")
-    parser.add_argument("--with-llm", action="store_true", help="Include cases requiring GEMINI_API_KEY")
+    parser.add_argument("--with-llm", action="store_true", help="Include cases requiring configured LLM API key")
     args = parser.parse_args()
 
     guard = None
     if args.with_llm:
-        from shared.llm import GeminiTextLLM
+        from shared.llm import build_text_llm
 
-        guard = GuardAgent(llm=GeminiTextLLM())
+        guard = GuardAgent(llm=build_text_llm())
 
     summary = run_guard_eval(guard=guard, include_llm_cases=args.with_llm)
     print(

@@ -62,6 +62,23 @@ class SerperSearchProvider:
         return results
 
 
+class GroqSynthesisProvider:
+    """Synthesizes cited answers using Groq Free Tier (OpenAI-compatible REST)."""
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str = "openai/gpt-oss-20b",
+        temperature: float = 0.2,
+    ) -> None:
+        from shared.llm import GroqTextLLM
+
+        self._llm = GroqTextLLM(api_key=api_key, model=model, temperature=temperature)
+
+    def synthesize(self, prompt: str) -> str:
+        return self._llm.generate(prompt)
+
+
 class GeminiSynthesisProvider:
     """Synthesizes cited answers using the Gemini API Free Tier (`google-genai` SDK)."""
 

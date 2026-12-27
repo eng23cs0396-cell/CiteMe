@@ -18,7 +18,14 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # Gemini API (Free Tier)
+    # LLM provider (`groq` default for zero-card free tier, or `gemini`)
+    llm_provider: str = "groq"
+
+    # Groq API (Free Tier, OpenAI-compatible)
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
+
+    # Gemini API (optional alternative if free tier is active on project)
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
 

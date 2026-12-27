@@ -1,4 +1,4 @@
-"""Shared Gemini LLM helper for agents (Free Tier `google-genai` SDK)."""
+"""Shared LLM helpers for agents (`groq` free tier via httpx, or `gemini` via google-genai)."""
 
 from __future__ import annotations
 
@@ -6,11 +6,55 @@ import json
 import re
 from typing import Protocol
 
+import httpx
+
 from config.settings import get_settings
+
+GROQ_CHAT_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 
 
 class TextLLM(Protocol):
     def generate(self, prompt: str) -> str: ...
+
+
+class GroqTextLLM:
+    """OpenAI-compatible client for Groq Free Tier chat completions."""
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model: str | None = None,
+        temperature: float = 0.2,
+        timeout_seconds: float = 60.0,
+    ) -> None:
+        settings = get_settings()
+        key = api_key if api_key is not None else settings.groq_api_key
+        if not key:
+            raise ValueError("GROQ_API_KEY is missing. Set it in .env before live agent calls.")
+        self._api_key = key
+        self._model = model or settings.groq_model
+        self._temperature = temperature
+        self._timeout = timeout_seconds
+
+    def generate(self, prompt: str) -> str:
+        headers = {
+            "Authorization": f"Bearer {self._api_key}",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "model": self._model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": self._temperature,
+        }
+        with httpx.Client(timeout=self._timeout) as client:
+            resp = client.post(GROQ_CHAT_ENDPOINT, headers=headers, json=payload)
+            resp.raise_for_status()
+            data = resp.json()
+        choices = data.get("choices") or []
+        if not choices:
+            return ""
+        content = choices[0].get("message", {}).get("content", "")
+        return str(content).strip()
 
 
 class GeminiTextLLM:
@@ -41,6 +85,17 @@ class GeminiTextLLM:
             config=self._types.GenerateContentConfig(temperature=self._temperature),
         )
         return (resp.text or "").strip()
+
+
+def build_text_llm(*, temperature: float = 0.2) -> TextLLM:
+    """Instantiate the configured LLM provider (`groq` or `gemini`)."""
+    settings = get_settings()
+    provider = settings.llm_provider.strip().lower()
+    if provider == "groq":
+        return GroqTextLLM(temperature=temperature)
+    if provider == "gemini":
+        return GeminiTextLLM(temperature=temperature)
+    raise ValueError(f"Unsupported LLM_PROVIDER={settings.llm_provider!r}. Use 'groq' or 'gemini'.")
 
 
 _FENCED_JSON_RE = re.compile(r"```(?:json)?\s*(\{.*\})\s*```", re.DOTALL)

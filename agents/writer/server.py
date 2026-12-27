@@ -5,12 +5,12 @@ from __future__ import annotations
 from agents.writer.agent import WriterAgent
 from config.settings import PROJECT_ROOT
 from shared.a2a_utils import serve_a2a
-from shared.llm import GeminiTextLLM
+from shared.llm import build_text_llm
 from shared.schemas import AuditReport
 
 
 def _handle(payload: dict) -> dict:
-    agent = WriterAgent(llm=GeminiTextLLM(), prompt_name=str(payload.get("prompt_name", "writer_v1")))
+    agent = WriterAgent(llm=build_text_llm(), prompt_name=str(payload.get("prompt_name", "writer_v1")))
     draft = agent.write(
         page=str(payload["page"]),
         page_html=str(payload["page_html"]),
