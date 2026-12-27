@@ -1,0 +1,21 @@
+{
+  "run_id": "baseline_20261227T063213Z_9ec35b",
+  "round_tag": "baseline",
+  "config_hash": "6b3c1150c712c588",
+  "site_base_url": "https://citeme.pavanpyadav48.workers.dev",
+  "search_provider": "serper",
+  "synthesis_model": "openai/gpt-oss-20b",
+  "synthesis_temperature": 0.2,
+  "prompt_version": "geo_monitor_v1",
+  "questions_count": 20,
+  "repeats_per_question": 2,
+  "total_calls": 40,
+  "started_at": "2026-12-27T06:32:14.255196+00:00",
+  "finished_at": "2026-12-27T06:41:50.600913+00:00",
+  "summary": {
+    "records_written": 40,
+    "errors": 2,
+    "site_citations": 0,
+    "brand_mentions": 1
+  }
+}

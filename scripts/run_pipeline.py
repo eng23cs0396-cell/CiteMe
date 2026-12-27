@@ -11,7 +11,14 @@ from agents.guard.agent import GuardAgent
 from agents.judge.agent import JudgeAgent
 from agents.writer.agent import WriterAgent
 from config.settings import get_settings
+from orchestrator.a2a_clients import (
+    A2AAuditorClient,
+    A2AGuardClient,
+    A2AJudgeClient,
+    A2AWriterClient,
+)
 from orchestrator.graph import CiteMeOrchestrator
+from registry.client import AgentRegistryClient
 from shared.llm import build_text_llm
 
 
@@ -20,6 +27,11 @@ def main() -> None:
     parser.add_argument("--page", default=None, help="Single relative page path, e.g. pages/page-01.html")
     parser.add_argument("--all-treatment", action="store_true", help="Run all 5 treatment pages")
     parser.add_argument("--writer-prompt", default="writer_v1", help="Writer prompt version name")
+    parser.add_argument(
+        "--via-a2a",
+        action="store_true",
+        help="Discover and call agents over local A2A HTTP endpoints via AgentRegistryClient",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
@@ -36,15 +48,26 @@ def main() -> None:
     else:
         raise SystemExit("Pass either --page <path> or --all-treatment.")
 
-    json_llm = build_text_llm(json_mode=True)
-    writer_llm = build_text_llm(json_mode=False)
-    orchestrator = CiteMeOrchestrator(
-        auditor=AuditorAgent(llm=json_llm),
-        writer=WriterAgent(llm=writer_llm, prompt_name=args.writer_prompt),
-        guard=GuardAgent(llm=json_llm),
-        judge=JudgeAgent(llm=json_llm),
-        max_retries=settings.max_retries,
-    )
+    if args.via_a2a:
+        registry = AgentRegistryClient()
+        print(f"Using A2A discovery via registry backend={registry.backend}")
+        orchestrator = CiteMeOrchestrator(
+            auditor=A2AAuditorClient(registry, use_llm=True),
+            writer=A2AWriterClient(registry, prompt_name=args.writer_prompt),
+            guard=A2AGuardClient(registry, use_llm=True),
+            judge=A2AJudgeClient(registry, prompt_name="judge_v1"),
+            max_retries=settings.max_retries,
+        )
+    else:
+        json_llm = build_text_llm(json_mode=True)
+        writer_llm = build_text_llm(json_mode=False)
+        orchestrator = CiteMeOrchestrator(
+            auditor=AuditorAgent(llm=json_llm),
+            writer=WriterAgent(llm=writer_llm, prompt_name=args.writer_prompt),
+            guard=GuardAgent(llm=json_llm),
+            judge=JudgeAgent(llm=json_llm),
+            max_retries=settings.max_retries,
+        )
 
     for rel_page in pages:
         page_path = settings.site_dir / rel_page

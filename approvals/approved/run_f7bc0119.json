@@ -1,0 +1,131 @@
+{
+  "queued_at": "2026-12-27T07:05:07.505784+00:00",
+  "reviewer_note": "Human review passed after fixing: Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/ingredients.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-05.html`",
+  "state": {
+    "run_id": "run_f7bc0119",
+    "page": "pages/page-05.html",
+    "status": "approved",
+    "retry_count": 1,
+    "max_retries": 2,
+    "audit": {
+      "page": "pages/page-05.html",
+      "seo_score": 25.0,
+      "aeo_clarity_share": 0.0,
+      "seo_issues": [
+        "Title length (11 chars) outside recommended 20\u201370 chars.",
+        "Missing meta description.",
+        "Missing <h1> heading.",
+        "Missing <h2> section headings for scannability.",
+        "Missing JSON-LD structured data.",
+        "Missing canonical link tag.",
+        "Thin content (79 words; target >= 150 words)."
+      ],
+      "answer_gaps": [
+        "Missing eggless capability statement (eggless_method)",
+        "Missing nut\u2011free and low\u2011sugar offering info (nut_free_low_sugar)",
+        "Missing detailed allergen card information (allergen_policy)"
+      ],
+      "prompt_version": "auditor_v1@v2"
+    },
+    "draft": {
+      "page": "pages/page-05.html",
+      "proposed_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Allergen &amp; Dietary Info \u2013 Cardamom Kiln</title>\n  <meta name=\"description\" content=\"Allergen, eggless, nut\u2011free and low\u2011sugar details for Cardamom Kiln\u2019s fictional custom cakes in Bengaluru. Includes storage and transport tips.\">\n  <link rel=\"canonical\" href=\"https://citeme.pavanpyadav48.workers.dev/pages/page-05.html\">\n  <link rel=\"stylesheet\" href=\"../assets/styles.css\">\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Bakery\",\n    \"name\": \"Cardamom Kiln\",\n    \"description\": \"Fictional home bakery demo offering small\u2011batch custom and eggless cakes in Bengaluru. No real orders are accepted.\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Bengaluru\",\n      \"addressRegion\": \"Karnataka\",\n      \"addressCountry\": \"India\"\n    },\n    \"telephone\": \"+91 00000 00000\",\n    \"email\": \"hello@cardamomkiln.example\",\n    \"openingHoursSpecification\": [\n      {\n        \"@type\": \"OpeningHoursSpecification\",\n        \"dayOfWeek\": [\n          \"Tuesday\",\n          \"Wednesday\",\n          \"Thursday\",\n          \"Friday\",\n          \"Saturday\",\n          \"Sunday\"\n        ],\n        \"opens\": \"10:00\",\n        \"closes\": \"18:00\"\n      }\n    ]\n  }\n  </script>\n</head>\n<body>\n  <div class=\"demo-banner\">\n    Fictional demo website \u2014 Cardamom Kiln does not exist as a real bakery and takes no orders.\n  </div>\n  <header>\n    <div class=\"header-inner\">\n      <a class=\"brand\" href=\"../index.html\">Cardamom <span>Kiln</span></a>\n      <nav>\n        <a href=\"../index.html\">Home</a>\n        <a href=\"page-01.html\">Custom Cakes</a>\n        <a href=\"page-06.html\">Pricing</a>\n        <a href=\"page-10.html\">Contact</a>\n      </nav>\n    </div>\n  </header>\n  <main>\n    <h1>Allergen &amp; Dietary Information</h1>\n\n    <section class=\"card\">\n      <h2>Eggless Cakes</h2>\n      <p>All cakes are made 100% eggless from scratch without commercial cake premixes, using thick yogurt (curd), buttermilk, applesauce, or flax\u2011gel depending on the sponge to retain moisture and structure.</p>\n\n      <h2>Nut\u2011Free and Low\u2011Sugar Options</h2>\n      <p>We offer nut\u2011free recipes that contain no nuts in the batter or frosting, and on request we can reduce refined sugar by 25\u202f% or substitute coconut sugar for a lower\u2011sweetness version.</p>\n\n      <h2>Allergen Card Details</h2>\n      <p>Every cake box includes a printed allergen card listing wheat/gluten, dairy, soy, tree nuts, and peanuts. The kitchen handles tree nuts and gluten daily, so cross\u2011contamination cannot be fully ruled out for severe allergies.</p>\n\n      <h2>Storage, Transport &amp; Serving Tips</h2>\n      <ul>\n        <li>Frosted buttercream and cream\u2011cheese cakes stay fresh in a refrigerator at 4\u202f\u00b0C for up to 3 days in an airtight box.</li>\n        <li>Bring buttercream cakes to room temperature for 25\u201130\u202fminutes before slicing.</li>\n        <li>Transport cakes flat on the floorboard of an air\u2011conditioned car (never on a tilted seat or in a hot boot) and avoid direct sunlight during transit.</li>\n      </ul>\n\n      <p>These guidelines help you enjoy Cardamom Kiln\u2019s custom eggless creations safely and at their best.</p>\n    </section>\n  </main>\n  <footer>\n    <p><strong>Demo Notice:</strong> Cardamom Kiln is a fictional home bakery in Bengaluru built for a research demo. It accepts no orders.</p>\n    <p>Placeholder contact: hello@cardamomkiln.example \u00b7 +91 00000 00000</p>\n  </footer>\n</body>\n</html>",
+      "change_summary": "Added a descriptive title, meta description, canonical link, and JSON\u2011LD bakery markup. Introduced an <h1> and multiple <h2> sections covering eggless capability, nut\u2011free/low\u2011sugar options, allergen card info, and storage/transport tips, expanding the page to over 150 words. All new content uses only verified facts.",
+      "supporting_fact_ids": [
+        "eggless_method",
+        "nut_free_low_sugar",
+        "allergen_policy",
+        "storage_shelf_life",
+        "cake_transport"
+      ],
+      "prompt_version": "writer_v1@v2"
+    },
+    "input_guard": {
+      "stage": "input",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "output_guard": {
+      "stage": "output",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 4.5,
+      "completeness": 4.5,
+      "brand_tone": 5.0,
+      "readability": 5.0,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "trace_id": "d936d02de1cf89228baaeb2688c8b589",
+    "history": [
+      {
+        "step": "input_guard",
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "auditor",
+        "seo_score": 25.0,
+        "aeo_clarity_share": 0.0
+      },
+      {
+        "step": "writer",
+        "attempt": 1,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 1,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 1,
+        "passed": false,
+        "feedback": [
+          "Add at least 70\u201180 more words of relevant content (e.g., storage guidelines, delivery tips, seasonal flavour notes) to reach the recommended 150\u2011word minimum and improve SEO; ensure the <title> exceeds 20 characters if still flagged."
+        ]
+      },
+      {
+        "step": "writer",
+        "attempt": 2,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 2,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 2,
+        "passed": true,
+        "feedback": []
+      }
+    ]
+  },
+  "human_review": {
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/ingredients.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-05.html`"
+    ],
+    "original_proposed_html_sha256_prefix": "4e6dc59f7965",
+    "fixed_html_seo_score": 100.0,
+    "fixed_html_guard_allowed": true
+  },
+  "decision": "approved",
+  "decided_at": "2026-12-27T07:28:29.257296+00:00"
+}

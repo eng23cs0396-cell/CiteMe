@@ -1,0 +1,133 @@
+{
+  "queued_at": "2026-12-27T07:01:29.846084+00:00",
+  "reviewer_note": "Human review passed after fixing: Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/delivery-storage.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-04.html`; JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-04.html`.",
+  "state": {
+    "run_id": "run_0ecbf3fc",
+    "page": "pages/page-04.html",
+    "status": "approved",
+    "retry_count": 1,
+    "max_retries": 2,
+    "audit": {
+      "page": "pages/page-04.html",
+      "seo_score": 30.0,
+      "aeo_clarity_share": 0.0,
+      "seo_issues": [
+        "Missing meta description.",
+        "Missing <h1> heading.",
+        "Missing <h2> section headings for scannability.",
+        "Missing JSON-LD structured data.",
+        "Missing canonical link tag.",
+        "Thin content (88 words; target >= 150 words)."
+      ],
+      "answer_gaps": [
+        "Missing delivery zones (delivery_zones)",
+        "Missing cake transport instructions (cake_transport)",
+        "Missing refrigerated shelf life for frosted buttercream/cream-cheese cakes (storage_shelf_life)"
+      ],
+      "prompt_version": "auditor_v1@v2"
+    },
+    "draft": {
+      "page": "pages/page-04.html",
+      "proposed_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Delivery, Transport &amp; Storage | Cardamom Kiln</title>\n  <meta name=\"description\" content=\"Learn about Cardamom Kiln's delivery zones in Bengaluru, safe cake transport tips, and refrigerated storage guidelines for buttercream and cream\u2011cheese cakes.\">\n  <link rel=\"canonical\" href=\"https://citeme.pavanpyadav48.workers.dev/pages/page-04.html\">\n  <link rel=\"stylesheet\" href=\"../assets/styles.css\">\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Bakery\",\n    \"name\": \"Cardamom Kiln\",\n    \"description\": \"Small-batch custom and eggless cakes in Bengaluru (fictional demo).\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Indiranagar\",\n      \"addressRegion\": \"Karnataka\",\n      \"addressCountry\": \"India\"\n    },\n    \"telephone\": \"+91 00000 00000\",\n    \"email\": \"hello@cardamomkiln.example\",\n    \"url\": \"https://citeme.pavanpyadav48.workers.dev/pages/page-04.html\",\n    \"openingHoursSpecification\": {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": [\n        \"Tuesday\",\n        \"Wednesday\",\n        \"Thursday\",\n        \"Friday\",\n        \"Saturday\",\n        \"Sunday\"\n      ],\n      \"opens\": \"10:00\",\n      \"closes\": \"18:00\"\n    },\n    \"isicV4\": \"1071\",\n    \"additionalProperty\": [\n      {\n        \"@type\": \"PropertyValue\",\n        \"name\": \"Demo\",\n        \"value\": \"Fictional home bakery (educational demo) \u2013 no real orders accepted\"\n      }\n    ]\n  }\n  </script>\n</head>\n<body>\n  <div class=\"demo-banner\">\n    Fictional demo website \u2014 Cardamom Kiln does not exist as a real bakery and takes no orders.\n  </div>\n  <header>\n    <div class=\"header-inner\">\n      <a class=\"brand\" href=\"../index.html\">Cardamom <span>Kiln</span></a>\n      <nav>\n        <a href=\"../index.html\">Home</a>\n        <a href=\"page-01.html\">Custom Cakes</a>\n        <a href=\"page-06.html\">Pricing</a>\n        <a href=\"page-10.html\">Contact</a>\n      </nav>\n    </div>\n  </header>\n  <main>\n    <h1>Delivery, Transport &amp; Storage</h1>\n\n    <section class=\"card\">\n      <h2>Delivery Zones</h2>\n      <p>Scheduled chilled\u2011van delivery covers central and east Bengaluru, specifically Indiranagar, Koramangala, Ulsoor, Domlur, Whitefield, and HSR Layout. Customers in other neighbourhoods can arrange a studio pickup at the Indiranagar (fictional studio reference) location.</p>\n    </section>\n\n    <section class=\"card\">\n      <h2>Transport Instructions</h2>\n      <p>Cakes should travel flat on the floorboard of an air\u2011conditioned car. Avoid placing the cake on a tilted seat, in a hot boot, or in direct sunlight during transit. Keeping the cake level helps preserve its shape and frosting integrity.</p>\n    </section>\n\n    <section class=\"card\">\n      <h2>Refrigerated Storage</h2>\n      <p>Frosted buttercream and cream\u2011cheese cakes stay fresh in a refrigerator set to 4\u202f\u00b0C for up to three days when stored in an airtight box. Before serving, bring buttercream cakes to room temperature for 25\u201330\u202fminutes to allow the frosting to soften gently.</p>\n    </section>\n\n    <section class=\"card\">\n      <h2>Additional Tips</h2>\n      <p>Standard custom celebration cakes require a 72\u2011hour notice, while tiered wedding cakes need at least two weeks. For Bengaluru\u2019s warm weather, sturdy fillings such as dark chocolate ganache, roasted cardamom buttercream, or lemon curd with Swiss meringue buttercream are recommended.</p>\n    </section>\n  </main>\n  <footer>\n    <p><strong>Demo Notice:</strong> Cardamom Kiln is a fictional home bakery in Bengaluru built for a research demo. It accepts no orders.</p>\n    <p>Placeholder contact: hello@cardamomkiln.example \u00b7 +91 00000 00000</p>\n  </footer>\n</body>\n</html>",
+      "change_summary": "Added a meta description, canonical link, and JSON\u2011LD markup. Introduced a clear H1 and multiple H2 sections, expanded the main content to over 150 words, and included the required delivery zones, transport guidance, and refrigerated storage details.",
+      "supporting_fact_ids": [
+        "delivery_zones",
+        "cake_transport",
+        "storage_shelf_life"
+      ],
+      "prompt_version": "writer_v1@v2"
+    },
+    "input_guard": {
+      "stage": "input",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "output_guard": {
+      "stage": "output",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 5.0,
+      "completeness": 4.0,
+      "brand_tone": 5.0,
+      "readability": 4.5,
+      "feedback": [
+        "Add a few more sentences or a brief FAQ to increase total word count above 150 words for better SEO content depth."
+      ],
+      "prompt_version": "judge_v1@v2"
+    },
+    "trace_id": "8589c26b912b5b06bb1a74ce06830bd1",
+    "history": [
+      {
+        "step": "input_guard",
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "auditor",
+        "seo_score": 30.0,
+        "aeo_clarity_share": 0.0
+      },
+      {
+        "step": "writer",
+        "attempt": 1,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 1,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 1,
+        "passed": false,
+        "feedback": [
+          "Increase the main content to at least 150 words (e.g., add brief explanations, FAQs, or additional tips) so the page meets the thin\u2011content requirement and raises completeness above the 3.5 threshold."
+        ]
+      },
+      {
+        "step": "writer",
+        "attempt": 2,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 2,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 2,
+        "passed": true,
+        "feedback": [
+          "Add a few more sentences or a brief FAQ to increase total word count above 150 words for better SEO content depth."
+        ]
+      }
+    ]
+  },
+  "human_review": {
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/delivery-storage.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-04.html`",
+      "JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-04.html`."
+    ],
+    "original_proposed_html_sha256_prefix": "5b88482e4359",
+    "fixed_html_seo_score": 100.0,
+    "fixed_html_guard_allowed": true
+  },
+  "decision": "approved",
+  "decided_at": "2026-12-27T07:28:29.158551+00:00"
+}

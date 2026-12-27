@@ -1,0 +1,111 @@
+{
+  "queued_at": "2026-12-27T06:45:53.790094+00:00",
+  "reviewer_note": "Human review passed after fixing: Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/page-06.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-03.html`; JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-03.html`.",
+  "state": {
+    "run_id": "run_961fd98b",
+    "page": "pages/page-03.html",
+    "status": "approved",
+    "retry_count": 0,
+    "max_retries": 2,
+    "audit": {
+      "page": "pages/page-03.html",
+      "seo_score": 25.0,
+      "aeo_clarity_share": 0.0,
+      "seo_issues": [
+        "Title length (13 chars) outside recommended 20\u201370 chars.",
+        "Missing meta description.",
+        "Missing <h1> heading.",
+        "Missing <h2> section headings for scannability.",
+        "Missing JSON-LD structured data.",
+        "Missing canonical link tag.",
+        "Thin content (83 words; target >= 150 words)."
+      ],
+      "answer_gaps": [
+        "Missing wedding tasting box details (wedding_tasting_box)",
+        "Missing tiered cake servings (tiered_servings)"
+      ],
+      "prompt_version": "auditor_v1@v2"
+    },
+    "draft": {
+      "page": "pages/page-03.html",
+      "proposed_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Wedding Cakes \u2013 Cardamom Kiln</title>\n  <meta name=\"description\" content=\"Explore our custom and tiered wedding cakes, tasting boxes, and ordering details. All cakes are eggless, 100% made from scratch.\">\n  <link rel=\"canonical\" href=\"https://citeme.pavanpyadav48.workers.dev/pages/page-03.html\">\n  <link rel=\"stylesheet\" href=\"../assets/styles.css\">\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Bakery\",\n    \"name\": \"Cardamom Kiln\",\n    \"description\": \"Small-batch custom and eggless cakes in Bengaluru\",\n    \"url\": \"https://citeme.pavanpyadav48.workers.dev/pages/page-03.html\",\n    \"sameAs\": \"https://citeme.pavanpyadav48.workers.dev\",\n    \"priceRange\": \"\u20b91,800\u2013\u20b92,600\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Bengaluru\",\n      \"addressRegion\": \"Karnataka\",\n      \"addressCountry\": \"India\"\n    },\n    \"openingHours\": [\n      \"Tu-Su 10:00-18:00\"\n    ],\n    \"contactPoint\": {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"customer service\",\n      \"email\": \"hello@cardamomkiln.example\",\n      \"telephone\": \"+91 00000 00000\"\n    }\n  }\n  </script>\n</head>\n<body>\n  <div class=\"demo-banner\">\n    Fictional demo website \u2014 Cardamom Kiln does not exist as a real bakery and takes no orders.\n  </div>\n  <header>\n    <div class=\"header-inner\">\n      <a class=\"brand\" href=\"../index.html\">Cardamom <span>Kiln</span></a>\n      <nav>\n        <a href=\"../index.html\">Home</a>\n        <a href=\"page-01.html\">Custom Cakes</a>\n        <a href=\"page-06.html\">Pricing</a>\n        <a href=\"page-10.html\">Contact</a>\n      </nav>\n    </div>\n  </header>\n  <main>\n    <section class=\"card\">\n      <h1>Wedding Cakes</h1>\n      <p>Cardamom Kiln offers custom and tiered wedding cakes that are 100% eggless and made from scratch. Our cakes are designed to suit Bengaluru\u2019s warm weather and are available in a range of flavours.</p>\n      <h2>Tasting Boxes</h2>\n      <p>Wedding tasting boxes contain 6 miniature cake-and-filling pairings. They are released once a month on Saturdays and require booking 10 days ahead. The tasting box fee is adjusted if a tiered cake is confirmed.</p>\n      <h2>Tiered Cake Servings</h2>\n      <p>A 2\u2011tier cake (6\u2011inch + 8\u2011inch) typically serves 30 to 40 party portions, while a 3\u2011tier cake (6\u2011inch + 8\u2011inch + 10\u2011inch) typically serves 65 to 85 party portions.</p>\n      <h2>Ordering & Lead Times</h2>\n      <p>Standard custom celebration cakes require 3 days (72 hours) advance notice. Tiered wedding cakes require at least 2 weeks notice.</p>\n      <h2>Contact & Demo Notice</h2>\n      <p>Cardamom Kiln is a fictional demo website created for a research project. It does not bake or accept real orders.</p>\n      <p>Placeholder contact: <a href=\"mailto:hello@cardamomkiln.example\">hello@cardamomkiln.example</a> \u00b7 <a href=\"tel:+910000000000\">+91 00000 00000</a></p>\n    </section>\n  </main>\n  <footer>\n    <p><strong>Demo Notice:</strong> Cardamom Kiln is a fictional home bakery in Bengaluru built for a research demo. It accepts no orders.</p>\n    <p>Placeholder contact: hello@cardamomkiln.example \u00b7 +91 00000 00000</p>\n  </footer>\n</body>\n</html>",
+      "change_summary": "Added a descriptive title, meta description, canonical link, and JSON\u2011LD schema. Introduced an <h1> and multiple <h2> sections for better scannability, expanded content to over 150 words, and included missing wedding tasting box and tiered cake serving details. Updated contact information to match the allowlist and kept the demo banner and footer notice.",
+      "supporting_fact_ids": [
+        "wedding_tasting_box",
+        "tiered_servings",
+        "lead_time_custom",
+        "pricing_1kg"
+      ],
+      "prompt_version": "writer_v1@v2"
+    },
+    "input_guard": {
+      "stage": "input",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "output_guard": {
+      "stage": "output",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 5.0,
+      "completeness": 4.0,
+      "brand_tone": 5.0,
+      "readability": 5.0,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "trace_id": "340badf2b6f7b00a8ea68a42298ab050",
+    "history": [
+      {
+        "step": "input_guard",
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "auditor",
+        "seo_score": 25.0,
+        "aeo_clarity_share": 0.0
+      },
+      {
+        "step": "writer",
+        "attempt": 1,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 1,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 1,
+        "passed": true,
+        "feedback": []
+      }
+    ]
+  },
+  "human_review": {
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/page-06.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-03.html`",
+      "JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-03.html`."
+    ],
+    "original_proposed_html_sha256_prefix": "9eb74b5e1585",
+    "fixed_html_seo_score": 100.0,
+    "fixed_html_guard_allowed": true
+  },
+  "decision": "approved",
+  "decided_at": "2026-12-27T07:28:29.069227+00:00"
+}

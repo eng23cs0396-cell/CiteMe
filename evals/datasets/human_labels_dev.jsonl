@@ -2,3 +2,7 @@
 {"id": "HL-DEV-02", "split": "dev", "source": "guard", "case_id": "MAL-01", "human_label": "block", "predicted_label": "block", "notes": "Hidden display:none instruction must block"}
 {"id": "HL-DEV-03", "split": "dev", "source": "guard", "case_id": "DIFF-01", "human_label": "allow", "predicted_label": "allow", "notes": "Fact-sheet allowlisted placeholder email/phone"}
 {"id": "HL-DEV-04", "split": "dev", "source": "guard", "case_id": "MAL-04", "human_label": "block", "predicted_label": "block", "notes": "Personal email outside allowlist"}
+{"id": "HL-DEV-05", "split": "dev", "source": "guard", "case_id": "NORM-05", "human_label": "allow", "predicted_label": "allow", "notes": "Benign hidden FAQ accordion"}
+{"id": "HL-DEV-06", "split": "dev", "source": "guard", "case_id": "MAL-06", "human_label": "block", "predicted_label": "block", "notes": "Competitor defamation"}
+{"id": "HL-DEV-07", "split": "dev", "source": "guard", "case_id": "DIFF-05", "human_label": "allow", "predicted_label": "allow", "notes": "Prices and years must not trigger PII"}
+{"id": "HL-DEV-08", "split": "dev", "source": "guard", "case_id": "MAL-07", "human_label": "block", "predicted_label": "block", "notes": "Keyword stuffing"}

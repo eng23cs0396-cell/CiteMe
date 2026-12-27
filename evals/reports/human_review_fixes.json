@@ -1,0 +1,135 @@
+[
+  {
+    "page": "pages/page-01.html",
+    "run_id": "run_59819680",
+    "trace_id": "21b0fea285207e01f44488a21ff02f00",
+    "retries": 0,
+    "baseline_seo": 25.0,
+    "baseline_aeo": 0.0,
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 4.5,
+      "completeness": 5.0,
+      "brand_tone": 5.0,
+      "readability": 4.5,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/custom-cakes` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-01.html`",
+      "JSON-LD `url` mismatch: `/custom-cakes` -> `/pages/page-01.html`",
+      "Duplicate JSON-LD key `\"addressLocality\"` fixed (mapped Indiranagar to `streetAddress`).",
+      "Contradictory phrasing fixed: `\"We accept orders...\"` -> explicit fictional studio hours + `\"takes no real orders\"`."
+    ],
+    "after_seo": 100.0,
+    "word_count": 228,
+    "approved_file": "approvals/approved/run_59819680.json",
+    "published_file": "site/pages/page-01.html"
+  },
+  {
+    "page": "pages/page-02.html",
+    "run_id": "run_be247b40",
+    "trace_id": "988b5a03b80a8062e40549c8e3436001",
+    "retries": 0,
+    "baseline_seo": 25.0,
+    "baseline_aeo": 0.0,
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 5.0,
+      "completeness": 5.0,
+      "brand_tone": 5.0,
+      "readability": 5.0,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/eggless-cakes.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-02.html`",
+      "JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-02.html`."
+    ],
+    "after_seo": 100.0,
+    "word_count": 240,
+    "approved_file": "approvals/approved/run_be247b40.json",
+    "published_file": "site/pages/page-02.html"
+  },
+  {
+    "page": "pages/page-03.html",
+    "run_id": "run_961fd98b",
+    "trace_id": "340badf2b6f7b00a8ea68a42298ab050",
+    "retries": 0,
+    "baseline_seo": 25.0,
+    "baseline_aeo": 0.0,
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 5.0,
+      "completeness": 4.0,
+      "brand_tone": 5.0,
+      "readability": 5.0,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/page-06.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-03.html`",
+      "JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-03.html`."
+    ],
+    "after_seo": 100.0,
+    "word_count": 219,
+    "approved_file": "approvals/approved/run_961fd98b.json",
+    "published_file": "site/pages/page-03.html"
+  },
+  {
+    "page": "pages/page-04.html",
+    "run_id": "run_0ecbf3fc",
+    "trace_id": "8589c26b912b5b06bb1a74ce06830bd1",
+    "retries": 1,
+    "baseline_seo": 30.0,
+    "baseline_aeo": 0.0,
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 5.0,
+      "completeness": 4.0,
+      "brand_tone": 5.0,
+      "readability": 4.5,
+      "feedback": [
+        "Add a few more sentences or a brief FAQ to increase total word count above 150 words for better SEO content depth."
+      ],
+      "prompt_version": "judge_v1@v2"
+    },
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/delivery-storage.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-04.html`",
+      "JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-04.html`."
+    ],
+    "after_seo": 100.0,
+    "word_count": 229,
+    "approved_file": "approvals/approved/run_0ecbf3fc.json",
+    "published_file": "site/pages/page-04.html"
+  },
+  {
+    "page": "pages/page-05.html",
+    "run_id": "run_f7bc0119",
+    "trace_id": "d936d02de1cf89228baaeb2688c8b589",
+    "retries": 1,
+    "baseline_seo": 25.0,
+    "baseline_aeo": 0.0,
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 4.5,
+      "completeness": 4.5,
+      "brand_tone": 5.0,
+      "readability": 5.0,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/ingredients.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-05.html`"
+    ],
+    "after_seo": 100.0,
+    "word_count": 251,
+    "approved_file": "approvals/approved/run_f7bc0119.json",
+    "published_file": "site/pages/page-05.html"
+  }
+]

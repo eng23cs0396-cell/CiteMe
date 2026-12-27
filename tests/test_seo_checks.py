@@ -7,16 +7,20 @@ from agents.auditor.seo_checks import run_seo_checks
 from config.settings import PROJECT_ROOT
 
 
-def test_treatment_page_scores_lower_than_control_page() -> None:
-    weak = (PROJECT_ROOT / "site/pages/page-01.html").read_text(encoding="utf-8")
-    strong = (PROJECT_ROOT / "site/pages/page-06.html").read_text(encoding="utf-8")
-    weak_res = run_seo_checks(weak)
-    strong_res = run_seo_checks(strong)
-    assert weak_res.score < strong_res.score
+def test_baseline_treatment_scores_lower_than_control_and_published_improves() -> None:
+    weak_base = (PROJECT_ROOT / "site/snapshots/baseline/pages/page-01.html").read_text(encoding="utf-8")
+    improved = (PROJECT_ROOT / "site/pages/page-01.html").read_text(encoding="utf-8")
+    control = (PROJECT_ROOT / "site/pages/page-06.html").read_text(encoding="utf-8")
+    weak_res = run_seo_checks(weak_base)
+    improved_res = run_seo_checks(improved)
+    control_res = run_seo_checks(control)
+    assert weak_res.score < control_res.score
     assert weak_res.has_meta_description is False
     assert weak_res.has_h1 is False
-    assert strong_res.has_meta_description is True
-    assert strong_res.has_h1 is True
+    assert control_res.has_meta_description is True
+    assert control_res.has_h1 is True
+    assert improved_res.score > weak_res.score
+    assert improved_res.score == 100.0
 
 
 def test_seo_checks_flag_missing_demo_notice_and_valid_json_ld() -> None:

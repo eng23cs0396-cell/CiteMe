@@ -1,0 +1,111 @@
+[
+  {
+    "page": "pages/page-01.html",
+    "seo_score": 100.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-02.html",
+    "seo_score": 100.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-03.html",
+    "seo_score": 100.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-04.html",
+    "seo_score": 100.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-05.html",
+    "seo_score": 100.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-06.html",
+    "seo_score": 85.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-07.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (134 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-08.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (105 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-09.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (122 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-10.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (126 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  }
+]

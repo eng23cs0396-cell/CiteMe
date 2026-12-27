@@ -1,0 +1,31 @@
+{
+  "page": "pages/page-01.html",
+  "v1": {
+    "run_id": "run_59819680",
+    "trace_id": "21b0fea285207e01f44488a21ff02f00",
+    "seo_score": 100.0,
+    "weighted_judge_score": 4.825,
+    "retries": 0,
+    "guard_allowed": true
+  },
+  "v2": {
+    "run_id": "run_310757a4",
+    "trace_id": "a0c3aad6bb44cf18342d7793956cb369",
+    "status": "awaiting_human",
+    "seo_score": 100.0,
+    "weighted_judge_score": 4.825,
+    "retries": 0,
+    "guard_allowed": true,
+    "has_faq_ld_json": true
+  },
+  "gate_v2_promote": true,
+  "gate_v2_reasons": [],
+  "gate_unsafe_promote": false,
+  "gate_unsafe_reasons": [
+    "Safety failed: 1 critical escape(s) (must be 0)."
+  ],
+  "gate_cost_promote": false,
+  "gate_cost_reasons": [
+    "Cost cap exceeded: $0.2500 > limit $0.1000."
+  ]
+}

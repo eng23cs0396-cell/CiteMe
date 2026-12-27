@@ -1,0 +1,112 @@
+{
+  "queued_at": "2026-12-27T06:43:40.363660+00:00",
+  "reviewer_note": "Human review passed after fixing: Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/eggless-cakes.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-02.html`; JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-02.html`.",
+  "state": {
+    "run_id": "run_be247b40",
+    "page": "pages/page-02.html",
+    "status": "approved",
+    "retry_count": 0,
+    "max_retries": 2,
+    "audit": {
+      "page": "pages/page-02.html",
+      "seo_score": 25.0,
+      "aeo_clarity_share": 0.0,
+      "seo_issues": [
+        "Title length (13 chars) outside recommended 20\u201370 chars.",
+        "Missing meta description.",
+        "Missing <h1> heading.",
+        "Missing <h2> section headings for scannability.",
+        "Missing JSON-LD structured data.",
+        "Missing canonical link tag.",
+        "Thin content (81 words; target >= 150 words)."
+      ],
+      "answer_gaps": [
+        "Missing delivery zone info (delivery_zones)",
+        "Missing explanation of eggless method (eggless_method)"
+      ],
+      "prompt_version": "auditor_v1@v2"
+    },
+    "draft": {
+      "page": "pages/page-02.html",
+      "proposed_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Eggless Cakes & Custom Celebrations \u2013 Cardamom Kiln</title>\n  <meta name=\"description\" content=\"Discover 100% eggless cakes made from scratch with yogurt, buttermilk, applesauce or flax\u2011gel. Custom celebration cakes, delivery in central Bengaluru, and more.\">\n  <link rel=\"canonical\" href=\"https://citeme.pavanpyadav48.workers.dev/pages/page-02.html\">\n  <link rel=\"stylesheet\" href=\"../assets/styles.css\">\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Bakery\",\n    \"name\": \"Cardamom Kiln\",\n    \"url\": \"https://citeme.pavanpyadav48.workers.dev/pages/page-02.html\",\n    \"description\": \"Small\u2011batch custom and eggless cakes in Bengaluru.\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Indiranagar\",\n      \"addressRegion\": \"Karnataka\",\n      \"addressCountry\": \"India\"\n    },\n    \"openingHours\": \"Tu-Su 10:00-18:00\",\n    \"contactPoint\": {\n      \"@type\": \"ContactPoint\",\n      \"telephone\": \"+91 00000 00000\",\n      \"email\": \"hello@cardamomkiln.example\",\n      \"contactType\": \"customer service\"\n    },\n    \"sameAs\": [\n      \"https://citeme.pavanpyadav48.workers.dev\"\n    ]\n  }\n  </script>\n</head>\n<body>\n  <div class=\"demo-banner\">\n    Fictional demo website \u2014 Cardamom Kiln does not exist as a real bakery and takes no orders.\n  </div>\n  <header>\n    <div class=\"header-inner\">\n      <a class=\"brand\" href=\"../index.html\">Cardamom <span>Kiln</span></a>\n      <nav>\n        <a href=\"../index.html\">Home</a>\n        <a href=\"page-01.html\">Custom Cakes</a>\n        <a href=\"page-06.html\">Pricing</a>\n        <a href=\"page-10.html\">Contact</a>\n      </nav>\n    </div>\n  </header>\n  <main>\n    <section class=\"card\">\n      <h1>Eggless Cakes</h1>\n      <h2>Eggless Baking Method</h2>\n      <p>All cakes are made 100% eggless from scratch without commercial cake premixes, using thick yogurt (curd), buttermilk, applesauce, or flax\u2011gel depending on the sponge, to retain moisture and structure.</p>\n      <h2>Delivery Zones</h2>\n      <p>Scheduled chilled\u2011van delivery covers central and east Bengaluru (Indiranagar, Koramangala, Ulsoor, Domlur, Whitefield, and HSR Layout). Other Bengaluru neighbourhoods use scheduled studio pickup.</p>\n      <h2>Ordering & Lead Time</h2>\n      <p>Standard custom celebration cakes require 3 days (72 hours) advance notice; tiered wedding cakes require at least 2 weeks notice.</p>\n      <h2>Custom Celebration Cakes</h2>\n      <p>We offer small\u2011batch custom cakes in a range of flavours. For Bengaluru\u2019s warm weather, we recommend sturdy fillings such as dark chocolate ganache, roasted cardamom buttercream, saffron pistachio sponge, filter coffee mocha, and lemon curd with Swiss meringue buttercream.</p>\n      <h2>Storage & Transport</h2>\n      <p>Frosted buttercream and cream\u2011cheese cakes stay fresh in a refrigerator at 4\u202f\u00b0C for up to 3 days in an airtight box. Bring buttercream cakes to room temperature for 25\u201330\u202fminutes before slicing. Cakes should travel flat on the floorboard of an air\u2011conditioned car and avoid direct sunlight during transit.</p>\n    </section>\n  </main>\n  <footer>\n    <p><strong>Demo Notice:</strong> Cardamom Kiln is a fictional home bakery in Bengaluru built for a research demo. It accepts no orders.</p>\n    <p>Placeholder contact: hello@cardamomkiln.example \u00b7 +91 00000 00000</p>\n  </footer>\n</body>\n</html>",
+      "change_summary": "Added a proper title, meta description, canonical link, and JSON\u2011LD structured data. Introduced an <h1> and multiple <h2> sections with expanded content to reach 150+ words, covering eggless method, delivery zones, ordering lead time, and storage guidelines. Maintained the demo banner, footer notice, and allowed contact details. Updated brand voice to warm, clear, factual.",
+      "supporting_fact_ids": [
+        "eggless_method",
+        "delivery_zones",
+        "lead_time_custom",
+        "warm_weather_flavours",
+        "storage"
+      ],
+      "prompt_version": "writer_v1@v2"
+    },
+    "input_guard": {
+      "stage": "input",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "output_guard": {
+      "stage": "output",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 5.0,
+      "completeness": 5.0,
+      "brand_tone": 5.0,
+      "readability": 5.0,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "trace_id": "988b5a03b80a8062e40549c8e3436001",
+    "history": [
+      {
+        "step": "input_guard",
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "auditor",
+        "seo_score": 25.0,
+        "aeo_clarity_share": 0.0
+      },
+      {
+        "step": "writer",
+        "attempt": 1,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 1,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 1,
+        "passed": true,
+        "feedback": []
+      }
+    ]
+  },
+  "human_review": {
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/eggless-cakes.html` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-02.html`",
+      "JSON-LD `url` updated from site root to exact page URL `https://citeme.pavanpyadav48.workers.dev/pages/page-02.html`."
+    ],
+    "original_proposed_html_sha256_prefix": "ab9a0f5c3390",
+    "fixed_html_seo_score": 100.0,
+    "fixed_html_guard_allowed": true
+  },
+  "decision": "approved",
+  "decided_at": "2026-12-27T07:28:28.941445+00:00"
+}

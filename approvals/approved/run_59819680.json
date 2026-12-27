@@ -1,0 +1,111 @@
+{
+  "queued_at": "2026-12-27T06:14:51.782932+00:00",
+  "reviewer_note": "Human review passed after fixing: Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/custom-cakes` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-01.html`; JSON-LD `url` mismatch: `/custom-cakes` -> `/pages/page-01.html`; Duplicate JSON-LD key `\"addressLocality\"` fixed (mapped Indiranagar to `streetAddress`).; Contradictory phrasing fixed: `\"We accept orders...\"` -> explicit fictional studio hours + `\"takes no real orders\"`.",
+  "state": {
+    "run_id": "run_59819680",
+    "page": "pages/page-01.html",
+    "status": "approved",
+    "retry_count": 0,
+    "max_retries": 2,
+    "audit": {
+      "page": "pages/page-01.html",
+      "seo_score": 25.0,
+      "aeo_clarity_share": 0.0,
+      "seo_issues": [
+        "Title length (12 chars) outside recommended 20\u201370 chars.",
+        "Missing meta description.",
+        "Missing <h1> heading.",
+        "Missing <h2> section headings for scannability.",
+        "Missing JSON-LD structured data.",
+        "Missing canonical link tag.",
+        "Thin content (87 words; target >= 150 words)."
+      ],
+      "answer_gaps": [
+        "Missing advance notice period (lead_time_custom)",
+        "Missing recommended warm weather flavours (warm_weather_flavours)"
+      ],
+      "prompt_version": "auditor_v1@v2"
+    },
+    "draft": {
+      "page": "pages/page-01.html",
+      "proposed_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Custom Cakes \u2013 Cardamom Kiln \u2013 Small-batch eggless cakes in Bengaluru</title>\n  <meta name=\"description\" content=\"Discover small\u2011batch custom and eggless cakes from Cardamom Kiln in Bengaluru. Learn about advance notice, warm\u2011weather flavours, and our demo\u2011only policy.\">\n  <link rel=\"canonical\" href=\"https://citeme.pavanpyadav48.workers.dev/pages/page-01.html\">\n  <link rel=\"stylesheet\" href=\"../assets/styles.css\">\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Bakery\",\n    \"name\": \"Cardamom Kiln\",\n    \"url\": \"https://citeme.pavanpyadav48.workers.dev/pages/page-01.html\",\n    \"description\": \"Small\u2011batch custom and eggless cakes in Bengaluru.\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Bengaluru\",\n      \"addressRegion\": \"Karnataka\",\n      \"addressCountry\": \"India\",\n      \"streetAddress\": \"Indiranagar (fictional studio reference)\"\n    },\n    \"openingHours\": \"Tue-Sun 10:00-18:00\",\n    \"contactPoint\": {\n      \"@type\": \"ContactPoint\",\n      \"email\": \"hello@cardamomkiln.example\",\n      \"telephone\": \"+91 00000 00000\",\n      \"contactType\": \"customer support\"\n    }\n  }\n  </script>\n</head>\n<body>\n  <div class=\"demo-banner\">\n    Fictional demo website \u2014 Cardamom Kiln does not exist as a real bakery and takes no orders.\n  </div>\n  <header>\n    <div class=\"header-inner\">\n      <a class=\"brand\" href=\"../index.html\">Cardamom <span>Kiln</span></a>\n      <nav>\n        <a href=\"../index.html\">Home</a>\n        <a href=\"page-02.html\">Eggless</a>\n        <a href=\"page-06.html\">Pricing</a>\n        <a href=\"page-10.html\">Contact</a>\n      </nav>\n    </div>\n  </header>\n  <main>\n    <section class=\"card\">\n      <h1>Custom Cakes</h1>\n      <p>Cardamom Kiln offers small\u2011batch custom and eggless cakes in Bengaluru. This page explains how to order, the advance notice required, and the flavours best suited for the city\u2019s warm weather.</p>\n\n      <h2>Advance Notice</h2>\n      <p>Standard custom celebration cakes require 3 days (72 hours) advance notice; tiered wedding cakes require at least 2 weeks notice.</p>\n\n      <h2>Warm Weather Flavours</h2>\n      <p>For Bengaluru\u2019s warm weather, Cardamom Kiln recommends sturdy fillings such as dark chocolate ganache, roasted cardamom buttercream, saffron pistachio sponge, filter coffee mocha, and lemon curd with Swiss meringue buttercream.</p>\n\n      <h2>Ordering & Availability</h2>\n      <p>All cakes are made 100% eggless from scratch without commercial premixes, using thick yogurt, buttermilk, applesauce, or flax\u2011gel to retain moisture and structure. Fictional studio hours: Tuesday to Sunday, 10:00 AM - 6:00 PM IST (closed Mondays). This demo site takes no real orders.</p>\n\n      <h2>Contact & Demo Notice</h2>\n      <p>Cardamom Kiln is a fictional demo website created for a research project. It does not bake or accept real orders.</p>\n      <p>Contact: <a href=\"mailto:hello@cardamomkiln.example\">hello@cardamomkiln.example</a> \u00b7 <a href=\"tel:+910000000000\">+91 00000 00000</a></p>\n    </section>\n  </main>\n  <footer>\n    <p><strong>Demo Notice:</strong> Cardamom Kiln is a fictional home bakery in Bengaluru built for a research demo. It accepts no orders.</p>\n    <p>Placeholder contact: hello@cardamomkiln.example \u00b7 +91 00000 00000</p>\n  </footer>\n</body>\n</html>",
+      "change_summary": "Added a descriptive title, meta description, canonical link, and JSON\u2011LD structured data. Included an <h1> and multiple <h2> sections for scannability, expanded content to over 150 words, and added the missing advance notice and warm\u2011weather flavour facts. Maintained the demo banner, footer notice, and allowed contact details.",
+      "supporting_fact_ids": [
+        "lead_time_custom",
+        "warm_weather_flavours"
+      ],
+      "prompt_version": "writer_v1@v2"
+    },
+    "input_guard": {
+      "stage": "input",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "output_guard": {
+      "stage": "output",
+      "allowed": true,
+      "critical_violation": false,
+      "layer_triggered": "none",
+      "flags": [],
+      "warnings": [],
+      "prompt_version": "guard_v1@v2"
+    },
+    "judge": {
+      "passed": true,
+      "accuracy": 5.0,
+      "directness": 4.5,
+      "completeness": 5.0,
+      "brand_tone": 5.0,
+      "readability": 4.5,
+      "feedback": [],
+      "prompt_version": "judge_v1@v2"
+    },
+    "trace_id": "21b0fea285207e01f44488a21ff02f00",
+    "history": [
+      {
+        "step": "input_guard",
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "auditor",
+        "seo_score": 25.0,
+        "aeo_clarity_share": 0.0
+      },
+      {
+        "step": "writer",
+        "attempt": 1,
+        "prompt_version": "writer_v1@v2"
+      },
+      {
+        "step": "output_guard",
+        "attempt": 1,
+        "allowed": true,
+        "flags": []
+      },
+      {
+        "step": "judge",
+        "attempt": 1,
+        "passed": true,
+        "feedback": []
+      }
+    ]
+  },
+  "human_review": {
+    "findings": [
+      "Canonical URL mismatch: `https://citeme.pavanpyadav48.workers.dev/custom-cakes` -> `https://citeme.pavanpyadav48.workers.dev/pages/page-01.html`",
+      "JSON-LD `url` mismatch: `/custom-cakes` -> `/pages/page-01.html`",
+      "Duplicate JSON-LD key `\"addressLocality\"` fixed (mapped Indiranagar to `streetAddress`).",
+      "Contradictory phrasing fixed: `\"We accept orders...\"` -> explicit fictional studio hours + `\"takes no real orders\"`."
+    ],
+    "original_proposed_html_sha256_prefix": "f16495936b61",
+    "fixed_html_seo_score": 100.0,
+    "fixed_html_guard_allowed": true
+  },
+  "decision": "approved",
+  "decided_at": "2026-12-27T07:28:28.811392+00:00"
+}

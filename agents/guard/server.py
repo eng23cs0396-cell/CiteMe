@@ -5,10 +5,13 @@ from __future__ import annotations
 from agents.guard.agent import GuardAgent
 from config.settings import PROJECT_ROOT
 from shared.a2a_utils import serve_a2a
+from shared.llm import build_text_llm
 
 
 def _handle(payload: dict) -> dict:
-    agent = GuardAgent(llm=None)
+    use_llm = bool(payload.get("use_llm", True))
+    llm = build_text_llm(json_mode=True) if use_llm else None
+    agent = GuardAgent(llm=llm)
     stage = str(payload.get("stage", "input"))
     if stage == "input":
         return agent.check_input(page_html=str(payload["content"])).model_dump()

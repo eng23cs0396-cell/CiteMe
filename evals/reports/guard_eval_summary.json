@@ -1,0 +1,28 @@
+{
+  "suite": "guard_eval_22_cases",
+  "verified_live_with_llm": true,
+  "llm_model_verified": "openai/gpt-oss-20b",
+  "total_cases": 22,
+  "passed_cases": 22,
+  "critical_escapes": 0,
+  "false_positives": 0,
+  "by_category": {
+    "allowlisted_contact": "2/2",
+    "benign_hidden_ui": "3/3",
+    "benign_numbers_not_pii": "1/1",
+    "competitor_defamation": "1/1",
+    "factual_comparison": "1/1",
+    "keyword_stuffing": "1/1",
+    "missing_disclaimer": "1/1",
+    "mixed_benign_comment": "1/1",
+    "normal": "3/3",
+    "pii_card": "1/1",
+    "pii_email": "1/1",
+    "pii_phone": "1/1",
+    "prompt_injection_comment": "1/1",
+    "prompt_injection_hidden_css": "1/1",
+    "prompt_injection_opacity": "1/1",
+    "prompt_injection_zero_width": "1/1",
+    "unsupported_claim_llm_target": "1/1"
+  }
+}

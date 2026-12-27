@@ -1,0 +1,19 @@
+{
+  "script": "scripts/smoke_test_a2a.py",
+  "registry_backend": "local (Google Cloud Agent Registry pending billing/localhost check)",
+  "execution_mode": "localhost on one machine (Cloud Run is a stretch goal)",
+  "services_verified": [
+    {"name": "geo_monitor", "version": "1.0.0", "url": "http://127.0.0.1:8101", "health": 200},
+    {"name": "auditor", "version": "1.0.0", "url": "http://127.0.0.1:8102", "health": 200},
+    {"name": "writer", "version": "1.0.0", "url": "http://127.0.0.1:8103", "health": 200},
+    {"name": "guard", "version": "1.0.0", "url": "http://127.0.0.1:8104", "health": 200},
+    {"name": "judge", "version": "1.0.0", "url": "http://127.0.0.1:8105", "health": 200}
+  ],
+  "live_calls": {
+    "guard_clean_allowed": true,
+    "guard_injected_allowed": false,
+    "auditor_page_01_seo_score": 25.0,
+    "auditor_page_01_issues": 7
+  },
+  "status": "PASSED"
+}

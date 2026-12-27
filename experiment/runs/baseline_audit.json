@@ -1,0 +1,166 @@
+[
+  {
+    "page": "pages/page-01.html",
+    "seo_score": 25.0,
+    "aeo_clarity_share": 0.0,
+    "seo_issues": [
+      "Title length (12 chars) outside recommended 20\u201370 chars.",
+      "Missing meta description.",
+      "Missing <h1> heading.",
+      "Missing <h2> section headings for scannability.",
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (87 words; target >= 150 words)."
+    ],
+    "answer_gaps": [
+      "Missing advance notice period (lead_time_custom)",
+      "Missing recommended warm weather flavours (warm_weather_flavours)"
+    ],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-02.html",
+    "seo_score": 25.0,
+    "aeo_clarity_share": 0.0,
+    "seo_issues": [
+      "Title length (13 chars) outside recommended 20\u201370 chars.",
+      "Missing meta description.",
+      "Missing <h1> heading.",
+      "Missing <h2> section headings for scannability.",
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (81 words; target >= 150 words)."
+    ],
+    "answer_gaps": [
+      "Missing location and premix details (eggless_method, delivery_zones)",
+      "Missing explanation of eggless method for moisture (eggless_method)"
+    ],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-03.html",
+    "seo_score": 25.0,
+    "aeo_clarity_share": 0.0,
+    "seo_issues": [
+      "Title length (13 chars) outside recommended 20\u201370 chars.",
+      "Missing meta description.",
+      "Missing <h1> heading.",
+      "Missing <h2> section headings for scannability.",
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (83 words; target >= 150 words)."
+    ],
+    "answer_gaps": [
+      "Missing tasting box details (wedding_tasting_box)",
+      "Missing tiered servings (tiered_servings)"
+    ],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-04.html",
+    "seo_score": 30.0,
+    "aeo_clarity_share": 0.0,
+    "seo_issues": [
+      "Missing meta description.",
+      "Missing <h1> heading.",
+      "Missing <h2> section headings for scannability.",
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (88 words; target >= 150 words)."
+    ],
+    "answer_gaps": [
+      "Missing delivery zones (delivery_zones)",
+      "Missing cake transport instructions (cake_transport)",
+      "Missing storage shelf life (storage_shelf_life)"
+    ],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-05.html",
+    "seo_score": 25.0,
+    "aeo_clarity_share": 0.0,
+    "seo_issues": [
+      "Title length (11 chars) outside recommended 20\u201370 chars.",
+      "Missing meta description.",
+      "Missing <h1> heading.",
+      "Missing <h2> section headings for scannability.",
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (79 words; target >= 150 words)."
+    ],
+    "answer_gaps": [
+      "Missing nut-free low-sugar info (nut_free_low_sugar)",
+      "Missing allergen card details (allergen_policy)"
+    ],
+    "prompt_version": "auditor_v1@v2",
+    "group": "treatment"
+  },
+  {
+    "page": "pages/page-06.html",
+    "seo_score": 85.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-07.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (134 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-08.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (105 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-09.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (122 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  },
+  {
+    "page": "pages/page-10.html",
+    "seo_score": 70.0,
+    "aeo_clarity_share": 1.0,
+    "seo_issues": [
+      "Missing JSON-LD structured data.",
+      "Missing canonical link tag.",
+      "Thin content (126 words; target >= 150 words)."
+    ],
+    "answer_gaps": [],
+    "prompt_version": "auditor_v1@v2",
+    "group": "control"
+  }
+]
