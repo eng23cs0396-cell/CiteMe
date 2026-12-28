@@ -1,7 +1,7 @@
 # CiteMe Architecture & Registry Notes
 
 ## Verified Stack
-- **Orchestrator:** **Google ADK `2.17.1`** (`SequentialAgent` + `LoopAgent` + `InMemoryRunner` in `orchestrator/graph.py`)
+- **Orchestrator:** **Google ADK `2.17.1`** (`google.adk.workflow.Workflow` graph with `BaseNode`, `Edge`, `START`, conditional routing, and `InMemoryRunner` in `orchestrator/graph.py`)
 - **A2A Protocol:** **Google ADK `to_a2a()` + `a2a-sdk 1.4.1`** (official **A2A v1.0 JSON-RPC** at `POST /` with `A2A-Version: 1.0`, Agent Card at `GET /.well-known/agent-card.json`, served via `uvicorn`)
 - **LLM & Search:** **Serper.dev** (Google Search JSON) + **Groq Free Tier** (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) — avoiding the ₹2,500 India Cloud Billing prepayment required for Gemini API Search grounding
 - **Observability:** **Langfuse Cloud (`langfuse 5.3.0`)** traces, spans, and prompt versioning

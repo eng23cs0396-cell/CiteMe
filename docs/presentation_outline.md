@@ -4,7 +4,7 @@
 2. **Closed Loop With Proof:** Deploy & index → measure baseline → diagnose → fix → verify → human approve → publish & deploy → re-measure.
 3. **Testbed (`Cardamom Kiln`):** Fictional Bengaluru bakery live on Cloudflare (`https://citeme.pavanpyadav48.workers.dev`), 5 treatment vs. 5 control pages, 20 fixed questions, **Serper.dev + Groq Free Tier** (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`).
 4. **Architecture (Verified Exact Stack):**
-   - **Orchestrator:** **Google ADK `2.17.1`** (`SequentialAgent` + `LoopAgent` + `InMemoryRunner`, shared `retry_count <= 2`).
+   - **Orchestrator:** **Google ADK `2.17.1`** **`Workflow` graph** (`BaseNode` + `Edge` + conditional `route` edges + `InMemoryRunner`, shared `retry_count <= 2`).
    - **Agents & Protocol:** 5 agents exposed via **ADK `to_a2a()` + `a2a-sdk 1.4.1`** (official **A2A Protocol v1.0 JSON-RPC** + `/.well-known/agent-card.json`), running locally on `127.0.0.1:8101–8105`.
    - **Registry:** **AWS Agent Registry** (`citeme-registry`, `ap-southeast-2`) — all **5 A2A v1.0 Agent Cards** registered, **`APPROVED`**, and **discovered dynamically via `boto3`** (`REGISTRY_BACKEND=aws`). *(Chose AWS over GCP because GCP required a ₹1,000 Cloud Billing prepayment in India, while AWS Agent Registry covers 5,000 records/mo free; agents execute locally on `127.0.0.1:8101–8105`.)*
    - **Observability:** **Langfuse Cloud v5** traces & versioned prompts.

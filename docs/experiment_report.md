@@ -1,7 +1,7 @@
 # CiteMe Experiment Report — Cardamom Kiln
 
 > **Live test site:** `https://citeme.pavanpyadav48.workers.dev` (fictional Bengaluru home bakery; "takes no orders" notice on every page)  
-> **Stack:** **Google ADK `2.17.1`** (`SequentialAgent` + `LoopAgent` + `InMemoryRunner`) · **A2A Protocol v1.0** (`to_a2a()` + `a2a-sdk 1.4.1`) · **Serper.dev** + **Groq Free Tier** (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) · **Langfuse Cloud v5**  
+> **Stack:** **Google ADK `2.17.1`** (`Workflow` graph + `BaseNode` + `Edge` + `InMemoryRunner`) · **A2A Protocol v1.0** (`to_a2a()` + `a2a-sdk 1.4.1`) · **AWS Agent Registry** (`citeme-registry`, `ap-southeast-2`) · **Serper.dev** + **Groq Free Tier** (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) · **Langfuse Cloud v5**  
 > **Companion docs:** [human_review_log.md](./human_review_log.md) · [upgrade_report.md](./upgrade_report.md) · [architecture.md](./architecture.md)
 
 ---

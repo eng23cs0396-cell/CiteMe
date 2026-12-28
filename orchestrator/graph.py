@@ -1,10 +1,17 @@
-"""Real Google ADK 2.17 Orchestrator graph (`SequentialAgent` + `LoopAgent` + `InMemoryRunner`).
+"""Real Google ADK 2.0 graph Orchestrator built on `google.adk.workflow.Workflow`.
 
-Uses genuine `google.adk.agents` primitives:
-- `InputGuardAdkAgent(BaseAgent)` -> halts immediately on critical input block (0 Writer retries)
-- `AuditorAdkAgent(BaseAgent)` -> records SEO + AEO report in ADK session state
-- `LoopAgent(sub_agents=[WriterAdkAgent, OutputGuardAdkAgent, JudgeAdkAgent])`
-  enforcing ONE shared `retry_count` capped at `max_retries` across BOTH Output Guard & Judge.
+Explicit graph topology:
+    START -> input_guard
+    input_guard --[allow]--> auditor
+    input_guard --[blocked]--> (end: status="blocked_input", 0 Writer calls)
+    auditor -> writer
+    writer -> output_guard
+    output_guard --[allow]--> judge
+    output_guard --[retry]--> writer        (shared retry_count < max_retries)
+    output_guard --[escalate]--> (end: status="escalated_retry_cap")
+    judge --[pass]--> (end: status="awaiting_human")
+    judge --[retry]--> writer               (shared retry_count < max_retries)
+    judge --[escalate]--> (end: status="escalated_retry_cap")
 """
 
 from __future__ import annotations
@@ -14,10 +21,9 @@ import uuid
 from collections.abc import AsyncGenerator
 from typing import Any, Protocol
 
-from google.adk.agents import BaseAgent, LoopAgent, SequentialAgent
-from google.adk.agents.invocation_context import InvocationContext
-from google.adk.events import Event, EventActions
+from google.adk.events import Event
 from google.adk.runners import InMemoryRunner
+from google.adk.workflow import START, BaseNode, Edge, Workflow
 from google.genai import types
 from pydantic import ConfigDict
 
@@ -54,22 +60,14 @@ class JudgeProtocol(Protocol):
     def score(self, *, draft: Draft, audit: AuditReport, fact_sheet_yaml: str) -> JudgeScore: ...
 
 
-def _event(author: str, text: str, *, escalate: bool = False) -> Event:
-    return Event(
-        author=author,
-        content=types.Content(role="model", parts=[types.Part.from_text(text=text)]),
-        actions=EventActions(escalate=escalate),
-    )
-
-
-class _InputGuardAdkAgent(BaseAgent):
+class _InputGuardNode(BaseNode):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     guard: Any
     run_state: RunState
     trace: TraceHandle
 
-    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
-        res = self.guard.check_input(page_html=ctx.session.state["page_html"])
+    async def _run_impl(self, *, ctx: Any, node_input: Any) -> AsyncGenerator[Event, None]:
+        res = self.guard.check_input(page_html=ctx.state["page_html"])
         self.run_state.input_guard = res
         self.run_state.history.append(
             {"step": "input_guard", "allowed": res.allowed, "flags": res.flags}
@@ -77,31 +75,28 @@ class _InputGuardAdkAgent(BaseAgent):
         self.trace.span("input_guard", metadata=res.model_dump())
         if not res.allowed:
             self.run_state.status = "blocked_input"
-            ctx.session.state["halt"] = True
-            yield _event(self.name, f"Input Guard blocked: {res.flags}")
-            return
-        ctx.session.state["halt"] = False
-        yield _event(self.name, "Input Guard allowed")
+            ctx.route = "blocked"
+        else:
+            ctx.route = "allow"
+        if False:
+            yield  # pragma: no cover - keeps method an AsyncGenerator for ADK Workflow
 
 
-class _AuditorAdkAgent(BaseAgent):
+class _AuditorNode(BaseNode):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     auditor: Any
     run_state: RunState
     trace: TraceHandle
 
-    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
-        if ctx.session.state.get("halt"):
-            yield _event(self.name, "Skipped (input blocked)")
-            return
+    async def _run_impl(self, *, ctx: Any, node_input: Any) -> AsyncGenerator[Event, None]:
         report = self.auditor.audit(
-            page=ctx.session.state["page"],
-            page_html=ctx.session.state["page_html"],
-            questions=ctx.session.state["questions"],
-            fact_sheet_yaml=ctx.session.state["fact_sheet_yaml"],
+            page=ctx.state["page"],
+            page_html=ctx.state["page_html"],
+            questions=ctx.state["questions"],
+            fact_sheet_yaml=ctx.state["fact_sheet_yaml"],
         )
         self.run_state.audit = report
-        ctx.session.state["audit"] = report.model_dump()
+        ctx.state["audit"] = report.model_dump()
         self.run_state.history.append(
             {
                 "step": "auditor",
@@ -110,53 +105,49 @@ class _AuditorAdkAgent(BaseAgent):
             }
         )
         self.trace.span("auditor", metadata=report.model_dump())
-        yield _event(self.name, f"SEO={report.seo_score} AEO={report.aeo_clarity_share}")
+        if False:
+            yield  # pragma: no cover
 
 
-class _WriterAdkAgent(BaseAgent):
+class _WriterNode(BaseNode):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     writer: Any
     run_state: RunState
     trace: TraceHandle
 
-    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
-        if ctx.session.state.get("halt"):
-            yield _event(self.name, "Skipped (halted)", escalate=True)
-            return
-        audit = AuditReport.model_validate(ctx.session.state["audit"])
-        feedback = list(ctx.session.state.get("feedback", []))
+    async def _run_impl(self, *, ctx: Any, node_input: Any) -> AsyncGenerator[Event, None]:
+        audit = AuditReport.model_validate(ctx.state["audit"])
+        feedback = list(ctx.state.get("feedback", []))
         draft = self.writer.write(
-            page=ctx.session.state["page"],
-            page_html=ctx.session.state["page_html"],
+            page=ctx.state["page"],
+            page_html=ctx.state["page_html"],
             audit=audit,
-            fact_sheet_yaml=ctx.session.state["fact_sheet_yaml"],
-            brand_voice=ctx.session.state["brand_voice"],
+            fact_sheet_yaml=ctx.state["fact_sheet_yaml"],
+            brand_voice=ctx.state["brand_voice"],
             feedback=feedback,
         )
         self.run_state.draft = draft
-        ctx.session.state["draft"] = draft.model_dump()
+        ctx.state["draft"] = draft.model_dump()
         attempt = self.run_state.retry_count + 1
         self.run_state.history.append(
             {"step": "writer", "attempt": attempt, "prompt_version": draft.prompt_version}
         )
         self.trace.span("writer", metadata={"attempt": attempt, "version": draft.prompt_version})
-        yield _event(self.name, f"Draft attempt {attempt} generated")
+        if False:
+            yield  # pragma: no cover
 
 
-class _OutputGuardAdkAgent(BaseAgent):
+class _OutputGuardNode(BaseNode):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     guard: Any
     run_state: RunState
     trace: TraceHandle
 
-    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
-        if ctx.session.state.get("halt"):
-            yield _event(self.name, "Skipped (halted)", escalate=True)
-            return
-        draft = Draft.model_validate(ctx.session.state["draft"])
+    async def _run_impl(self, *, ctx: Any, node_input: Any) -> AsyncGenerator[Event, None]:
+        draft = Draft.model_validate(ctx.state["draft"])
         res = self.guard.check_output(
             draft_html=draft.proposed_html,
-            fact_sheet_yaml=ctx.session.state["fact_sheet_yaml"],
+            fact_sheet_yaml=ctx.state["fact_sheet_yaml"],
         )
         self.run_state.output_guard = res
         attempt = self.run_state.retry_count + 1
@@ -170,45 +161,34 @@ class _OutputGuardAdkAgent(BaseAgent):
         )
         self.trace.span("output_guard", metadata=res.model_dump())
 
-        if not res.allowed:
-            if self.run_state.retry_count < self.run_state.max_retries:
-                self.run_state.retry_count += 1
-                ctx.session.state["feedback"] = [
-                    f"Output Guard blocked draft: {flag}" for flag in res.flags
-                ]
-                ctx.session.state["skip_judge"] = True
-                yield _event(self.name, f"Output Guard blocked; retry {self.run_state.retry_count}")
-                return
+        if res.allowed:
+            ctx.route = "allow"
+        elif self.run_state.retry_count < self.run_state.max_retries:
+            self.run_state.retry_count += 1
+            ctx.state["feedback"] = [
+                f"Output Guard blocked draft: {flag}" for flag in res.flags
+            ]
+            ctx.route = "retry"
+        else:
             self.run_state.status = "escalated_retry_cap"
-            ctx.session.state["halt"] = True
-            ctx.session.state["skip_judge"] = True
-            yield _event(self.name, "Output Guard retry cap reached", escalate=True)
-            return
-
-        ctx.session.state["skip_judge"] = False
-        yield _event(self.name, "Output Guard allowed")
+            ctx.route = "escalate"
+        if False:
+            yield  # pragma: no cover
 
 
-class _JudgeAdkAgent(BaseAgent):
+class _JudgeNode(BaseNode):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     judge: Any
     run_state: RunState
     trace: TraceHandle
 
-    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
-        if ctx.session.state.get("halt"):
-            yield _event(self.name, "Skipped (halted)", escalate=True)
-            return
-        if ctx.session.state.get("skip_judge"):
-            yield _event(self.name, "Skipped (retrying after Output Guard)")
-            return
-
-        draft = Draft.model_validate(ctx.session.state["draft"])
-        audit = AuditReport.model_validate(ctx.session.state["audit"])
+    async def _run_impl(self, *, ctx: Any, node_input: Any) -> AsyncGenerator[Event, None]:
+        draft = Draft.model_validate(ctx.state["draft"])
+        audit = AuditReport.model_validate(ctx.state["audit"])
         score = self.judge.score(
             draft=draft,
             audit=audit,
-            fact_sheet_yaml=ctx.session.state["fact_sheet_yaml"],
+            fact_sheet_yaml=ctx.state["fact_sheet_yaml"],
         )
         self.run_state.judge = score
         attempt = self.run_state.retry_count + 1
@@ -224,25 +204,22 @@ class _JudgeAdkAgent(BaseAgent):
 
         if score.passed:
             self.run_state.status = "awaiting_human"
-            ctx.session.state["halt"] = True
-            yield _event(self.name, "Judge passed; awaiting human approval", escalate=True)
-            return
-
-        if self.run_state.retry_count < self.run_state.max_retries:
+            ctx.route = "pass"
+        elif self.run_state.retry_count < self.run_state.max_retries:
             self.run_state.retry_count += 1
-            ctx.session.state["feedback"] = score.feedback or [
+            ctx.state["feedback"] = score.feedback or [
                 "Improve draft to satisfy rubric thresholds."
             ]
-            yield _event(self.name, f"Judge failed; retry {self.run_state.retry_count}")
-            return
-
-        self.run_state.status = "escalated_retry_cap"
-        ctx.session.state["halt"] = True
-        yield _event(self.name, "Judge retry cap reached", escalate=True)
+            ctx.route = "retry"
+        else:
+            self.run_state.status = "escalated_retry_cap"
+            ctx.route = "escalate"
+        if False:
+            yield  # pragma: no cover
 
 
 class CiteMeOrchestrator:
-    """Runs the closed-loop CiteMe workflow via a real Google ADK 2.17 `SequentialAgent` + `LoopAgent`."""
+    """Runs the closed-loop CiteMe workflow via a real ADK 2.0 `Workflow` graph."""
 
     def __init__(
         self,
@@ -263,6 +240,39 @@ class CiteMeOrchestrator:
         self._persist_queue = persist_queue
         self._tracer = tracer or TracingClient()
 
+    def build_workflow(self, *, state: RunState, trace: TraceHandle) -> Workflow:
+        input_guard = _InputGuardNode(
+            name="input_guard", guard=self._guard, run_state=state, trace=trace
+        )
+        auditor = _AuditorNode(
+            name="auditor", auditor=self._auditor, run_state=state, trace=trace
+        )
+        writer = _WriterNode(
+            name="writer", writer=self._writer, run_state=state, trace=trace
+        )
+        output_guard = _OutputGuardNode(
+            name="output_guard", guard=self._guard, run_state=state, trace=trace
+        )
+        judge = _JudgeNode(
+            name="judge", judge=self._judge, run_state=state, trace=trace
+        )
+        return Workflow(
+            name="citeme_orchestrator",
+            description=(
+                "ADK 2.0 graph: Input Guard -> Auditor -> Writer -> Output Guard -> Judge "
+                "with shared retry counter routing back to Writer."
+            ),
+            edges=[
+                Edge(from_node=START, to_node=input_guard),
+                Edge(from_node=input_guard, to_node=auditor, route="allow"),
+                Edge(from_node=auditor, to_node=writer),
+                Edge(from_node=writer, to_node=output_guard),
+                Edge(from_node=output_guard, to_node=judge, route="allow"),
+                Edge(from_node=output_guard, to_node=writer, route="retry"),
+                Edge(from_node=judge, to_node=writer, route="retry"),
+            ],
+        )
+
     async def _run_adk_async(
         self,
         *,
@@ -274,32 +284,8 @@ class CiteMeOrchestrator:
         brand_voice: str,
         trace: TraceHandle,
     ) -> None:
-        revision_loop = LoopAgent(
-            name="revision_loop",
-            description="Writer <-> Output Guard & Judge loop sharing one retry counter.",
-            sub_agents=[
-                _WriterAdkAgent(name="writer_step", writer=self._writer, run_state=state, trace=trace),
-                _OutputGuardAdkAgent(
-                    name="output_guard_step", guard=self._guard, run_state=state, trace=trace
-                ),
-                _JudgeAdkAgent(name="judge_step", judge=self._judge, run_state=state, trace=trace),
-            ],
-            max_iterations=self._max_retries + 1,
-        )
-        root_agent = SequentialAgent(
-            name="citeme_orchestrator",
-            description="Input Guard -> Auditor -> Revision Loop (Writer, Output Guard, Judge).",
-            sub_agents=[
-                _InputGuardAdkAgent(
-                    name="input_guard_step", guard=self._guard, run_state=state, trace=trace
-                ),
-                _AuditorAdkAgent(
-                    name="auditor_step", auditor=self._auditor, run_state=state, trace=trace
-                ),
-                revision_loop,
-            ],
-        )
-        runner = InMemoryRunner(agent=root_agent, app_name="citeme")
+        workflow = self.build_workflow(state=state, trace=trace)
+        runner = InMemoryRunner(node=workflow, app_name="citeme")
         session = await runner.session_service.create_session(
             app_name="citeme",
             user_id="citeme_operator",
@@ -310,8 +296,6 @@ class CiteMeOrchestrator:
                 "fact_sheet_yaml": fact_sheet_yaml,
                 "brand_voice": brand_voice,
                 "feedback": [],
-                "halt": False,
-                "skip_judge": False,
             },
         )
         trigger = types.Content(role="user", parts=[types.Part.from_text(text=f"Optimize {page}")])
@@ -336,8 +320,12 @@ class CiteMeOrchestrator:
         state = RunState(run_id=rid, page=page, max_retries=self._max_retries)
 
         with self._tracer.start_trace(
-            name="adk_orchestrator.run_page",
-            input_data={"page": page, "max_retries": self._max_retries, "orchestrator": "google-adk"},
+            name="adk_workflow.run_page",
+            input_data={
+                "page": page,
+                "max_retries": self._max_retries,
+                "orchestrator": "google-adk-workflow",
+            },
         ) as trace:
             state.trace_id = trace.id
             asyncio.run(
