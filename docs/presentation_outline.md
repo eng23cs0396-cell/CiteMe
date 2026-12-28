@@ -11,7 +11,7 @@
 5. **Safety, Quality & Human-in-the-Loop Gates:** Layered Guard (context-aware hidden-text heuristic + fact-sheet contact allowlist), 5-dimension Judge, shared retry cap (`MAX_RETRIES=2`), and **proven human approval gate** (human review caught canonical-URL bugs on all 5 drafts — including `page-03` pointing to `/page-06.html` — plus duplicate JSON-LD key & *"We accept orders"* wording on `page-01`).
 6. **Evals & Honest Audit:**
    - **22-case live Guard eval:** `22/22` passed (`0` critical escapes, `0` false positives).
-   - **Honest eval fix:** An earlier 10-case `human_labels_test.jsonl` overlapped 10/10 with the 22-case suite and tested Guard only. Replaced with a **14-case truly unseen Guard + Judge test set** (`evals/datasets/unseen_final_test.jsonl`, 0% overlap, awaiting blind human labels before one-shot run).
+   - **Unseen Guard + Judge test (0% overlap, `openai/gpt-oss-20b`):** **`13/14 (92.9%)`** — Guard **`7/7 (100%)`**, Judge **`6/7 (85.7%)`** *(1 conservative completeness fail on `UJ-01`; labels AI-drafted by Claude & human-reviewed; earlier overlapping `10/10` superseded)*.
 7. **Safe Upgrading:** Prompt + Agent Card versioning gated by safety (`0` escapes), quality (`>= baseline`), and cost (`<= cap`) — `writer_v1` vs. `writer_v2` (`FAQPage` JSON-LD → `PROMOTE`; unsafe/over-budget sims → `REJECT`).
 8. **Results & Honest Caveats:**
    - Treatment SEO jumped `26.0 → 100.0/100`; LLM AEO jumped `0.00 → 1.00`.
