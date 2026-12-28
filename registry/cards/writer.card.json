@@ -2,8 +2,6 @@
   "name": "writer",
   "description": "Drafts fact-sheet-grounded HTML improvements addressing SEO issues and AEO gaps.",
   "version": "1.0.0",
-  "protocolVersion": "1.0",
-  "url": "http://127.0.0.1:8103",
   "supportedInterfaces": [
     {"url": "http://127.0.0.1:8103", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
   ],
@@ -11,6 +9,11 @@
   "defaultInputModes": ["text/plain"],
   "defaultOutputModes": ["text/plain"],
   "skills": [
-    {"id": "write_draft", "name": "Draft Grounded Page Improvement"}
+    {
+      "id": "write_draft",
+      "name": "Draft Grounded Page Improvement",
+      "description": "Rewrites HTML pages using only verified fact-sheet statements and addresses Judge/Guard feedback.",
+      "tags": ["writer", "seo", "aeo"]
+    }
   ]
 }

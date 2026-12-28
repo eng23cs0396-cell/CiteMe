@@ -16,10 +16,10 @@
 | `guard` | `8104` | `registry/cards/guard.card.json` | Context-aware code checks → LLM semantic safety guard |
 | `judge` | `8105` | `registry/cards/judge.card.json` | 5-dimension rubric scoring & actionable feedback |
 
-## Agent Registry Status (Honest Disclosure)
-- **Currently active:** Local `registry/registry.json` cataloging versioned A2A v1.0 Agent Cards.
-- **Not yet registered:** **Google Cloud Agent Registry** (`backend="gcp"` is currently a guarded stub pending verification of whether GCP allows registration without India's ₹2,500 Cloud Billing prepayment and accepts `http://127.0.0.1` URLs).
-- **Execution:** All 5 A2A v1.0 services run locally on one machine (`127.0.0.1:8101–8105`). Cloud Run deployment is a stretch goal / future work.
+## Agent Registry Status (LIVE on AWS Agent Registry!)
+- **Active Cloud Registry:** **AWS Agent Registry** (`citeme-registry`, `registryId=9ttKpehfJnU61Cnv`, region `ap-southeast-2`), storing all 5 schema-validated **A2A v1.0 Agent Cards** in **`APPROVED`** status and discovered dynamically via `boto3` `agent-registry` data-plane API (`REGISTRY_BACKEND=aws`).
+- **Why AWS instead of GCP?** Google Cloud Agent Registry required a ₹1,000 Cloud Billing prepayment in India; AWS Agent Registry's monthly free tier covers **5,000 records, 1M searches, and 2M list/get calls/month** (`$0.00` expected cost for all 5 agents). Local `registry/registry.json` is kept for offline unit tests.
+- **Execution:** All 5 A2A v1.0 services run locally on one machine (`127.0.0.1:8101–8105`). Cloud Run / AWS Bedrock AgentCore Runtime deployment is future work.
 
 ## Safety & Loop Guarantees
 - **Shared retry cap:** ADK `LoopAgent` enforces ONE `RunState.retry_count` counter (`MAX_RETRIES=2`, max 3 total drafts per page) shared across **both** Output Guard blocks and Judge failures.

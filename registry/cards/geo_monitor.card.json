@@ -2,8 +2,6 @@
   "name": "geo_monitor",
   "description": "Queries Serper.dev Google Search results and synthesizes cited answers via Groq Free Tier.",
   "version": "1.0.0",
-  "protocolVersion": "1.0",
-  "url": "http://127.0.0.1:8101",
   "supportedInterfaces": [
     {"url": "http://127.0.0.1:8101", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
   ],
@@ -11,6 +9,11 @@
   "defaultInputModes": ["text/plain"],
   "defaultOutputModes": ["text/plain"],
   "skills": [
-    {"id": "measure_citation", "name": "Measure AI Citation & Brand Mention"}
+    {
+      "id": "measure_citation",
+      "name": "Measure AI Citation & Brand Mention",
+      "description": "Queries live Google Search results via Serper.dev, synthesizes cited answers, and extracts URL citations and brand mentions.",
+      "tags": ["geo", "citations", "search"]
+    }
   ]
 }

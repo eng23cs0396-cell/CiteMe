@@ -28,7 +28,8 @@ def main() -> None:
             procs.append(subprocess.Popen([sys.executable, "-m", mod]))
         time.sleep(3.0)
 
-        registry = AgentRegistryClient(backend="local")
+        registry = AgentRegistryClient()
+        print(f"Discovering agents via registry backend={registry.backend!r} ...")
         with httpx.Client(timeout=10.0) as client:
             for agent in registry.list_agents():
                 h = client.get(f"{agent.url}/health")

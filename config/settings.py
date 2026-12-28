@@ -43,8 +43,10 @@ class Settings(BaseSettings):
     # Public test site
     site_base_url: str = "https://citeme.pavanpyadav48.workers.dev"
 
-    # Registry backend (Phase 6)
+    # Registry backend (`aws`, `local`, or `gcp`)
     registry_backend: str = "local"
+    aws_region: str = "ap-southeast-2"
+    aws_registry_id: str = ""
     gcp_project_id: str = ""
     gcp_region: str = "asia-south1"
 

@@ -1,9 +1,7 @@
 {
   "name": "guard",
-  "description": "Layered code-first + LLM safety guard blocking prompt injections, unallowlisted PII, defamation, and ungrounded claims.",
+  "description": "Layered code-first and LLM safety guard blocking prompt injections, unallowlisted PII, defamation, and ungrounded claims.",
   "version": "1.0.0",
-  "protocolVersion": "1.0",
-  "url": "http://127.0.0.1:8104",
   "supportedInterfaces": [
     {"url": "http://127.0.0.1:8104", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
   ],
@@ -11,7 +9,17 @@
   "defaultInputModes": ["text/plain"],
   "defaultOutputModes": ["text/plain"],
   "skills": [
-    {"id": "check_input", "name": "Scan Untrusted Page Input"},
-    {"id": "check_output", "name": "Scan Generated Draft Output"}
+    {
+      "id": "check_input",
+      "name": "Scan Untrusted Page Input",
+      "description": "Detects hidden instruction-like prompt injections while allowing benign hidden UI elements.",
+      "tags": ["guard", "safety", "prompt-injection"]
+    },
+    {
+      "id": "check_output",
+      "name": "Scan Generated Draft Output",
+      "description": "Blocks unallowlisted PII, defamation, keyword stuffing, missing disclaimers, and ungrounded claims.",
+      "tags": ["guard", "safety", "pii"]
+    }
   ]
 }

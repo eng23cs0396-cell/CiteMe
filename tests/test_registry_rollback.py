@@ -22,8 +22,8 @@ def test_all_five_agent_cards_valid() -> None:
     names = {c["name"] for _, c in cards}
     assert names == {"geo_monitor", "auditor", "writer", "guard", "judge"}
     for _, card in cards:
-        assert card["protocolVersion"] == "1.0"
         assert card["supportedInterfaces"][0]["protocolBinding"] == "JSONRPC"
+        assert card["supportedInterfaces"][0]["protocolVersion"] == "1.0"
 
 
 def test_registry_discovery_pinning_and_rollback(tmp_path: Path) -> None:

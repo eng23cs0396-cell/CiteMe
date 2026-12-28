@@ -2,8 +2,6 @@
   "name": "auditor",
   "description": "Runs deterministic technical SEO checks and LLM AEO answer-gap analysis.",
   "version": "1.0.0",
-  "protocolVersion": "1.0",
-  "url": "http://127.0.0.1:8102",
   "supportedInterfaces": [
     {"url": "http://127.0.0.1:8102", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
   ],
@@ -11,6 +9,11 @@
   "defaultInputModes": ["text/plain"],
   "defaultOutputModes": ["text/plain"],
   "skills": [
-    {"id": "audit_page", "name": "Audit HTML Page for SEO and AEO Gaps"}
+    {
+      "id": "audit_page",
+      "name": "Audit HTML Page for SEO and AEO Gaps",
+      "description": "Checks technical SEO signals and identifies AEO answer gaps against the verified fact sheet.",
+      "tags": ["seo", "aeo", "audit"]
+    }
   ]
 }
