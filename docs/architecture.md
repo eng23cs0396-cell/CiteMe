@@ -6,6 +6,52 @@
 - **LLM & Search:** **Serper.dev** (Google Search JSON) + **Groq Free Tier** (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) — avoiding the ₹2,500 India Cloud Billing prepayment required for Gemini API Search grounding
 - **Observability:** **Langfuse Cloud (`langfuse 5.3.0`)** traces, spans, and prompt versioning
 
+## System Architecture Diagram
+
+```mermaid
+flowchart TB
+    SITE["Cardamom Kiln Live Site (Cloudflare)"] --- GSC["Google Search Console"]
+    DATA["fact_sheet.yaml / questions.yaml / brand_voice.md"]
+    AWSR["AWS Agent Registry (citeme-registry, ap-southeast-2)\n5 APPROVED A2A v1.0 Agent Cards"]
+    WF["Orchestrator: Google ADK 2.17.1 Workflow Graph\n(BaseNode + Edge + InMemoryRunner)"]
+
+    subgraph A2A["5 Local A2A v1.0 Services (to_a2a + a2a-sdk 1.4.1)"]
+        GEO["geo_monitor :8101"]
+        AUD["auditor :8102"]
+        WRT["writer :8103"]
+        GRD["guard :8104"]
+        JDG["judge :8105"]
+    end
+
+    SERP["Serper.dev (Google Search JSON)"]
+    GROQ["Groq Free Tier (gpt-oss-20b / 120b)"]
+    LF["Langfuse Cloud v5 (Traces + Prompts)"]
+    HUM["Human Review (approve_cli.py) -> publisher.py"]
+
+    WF -->|"boto3 discovery"| AWSR
+    WF -->|"A2A v1.0 JSON-RPC"| A2A
+    GEO --> SERP
+    A2A --> GROQ
+    DATA --> A2A
+    WF -.-> LF
+    WF --> HUM -->|"treatment pages only"| SITE
+```
+
+## ADK 2.0 `Workflow` Graph Topology
+
+```mermaid
+flowchart LR
+    S(["START"]) --> IG["input_guard"]
+    IG -- "blocked" --> BLK(["END: blocked_input"])
+    IG -- "allow" --> AUD["auditor"] --> WRT["writer"] --> OG["output_guard"]
+    OG -- "retry (<2)" --> WRT
+    OG -- "escalate (==2)" --> ESC(["END: escalated_retry_cap"])
+    OG -- "allow" --> JDG["judge"]
+    JDG -- "retry (<2)" --> WRT
+    JDG -- "escalate (==2)" --> ESC
+    JDG -- "pass" --> HUM(["END: awaiting_human"])
+```
+
 ## Local A2A v1.0 Service Table
 
 | Agent | Port | Card File | Primary Responsibility |
