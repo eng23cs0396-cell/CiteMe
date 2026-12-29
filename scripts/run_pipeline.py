@@ -28,9 +28,14 @@ def main() -> None:
     parser.add_argument("--all-treatment", action="store_true", help="Run all 5 treatment pages")
     parser.add_argument("--writer-prompt", default="writer_v1", help="Writer prompt version name")
     parser.add_argument(
+        "--use-baseline",
+        action="store_true",
+        help="Read input HTML from frozen weak baseline snapshot (site/snapshots/baseline/)",
+    )
+    parser.add_argument(
         "--via-a2a",
         action="store_true",
-        help="Discover and call agents over local A2A HTTP endpoints via AgentRegistryClient",
+        help="Discover and call agents over official A2A v1.0 endpoints via AgentRegistryClient",
     )
     args = parser.parse_args()
 
@@ -69,9 +74,12 @@ def main() -> None:
             max_retries=settings.max_retries,
         )
 
+    source_root = (settings.site_dir / "snapshots" / "baseline") if args.use_baseline else settings.site_dir
     for rel_page in pages:
-        page_path = settings.site_dir / rel_page
+        page_path = source_root / rel_page
         page_html = page_path.read_text(encoding="utf-8")
+        if args.use_baseline:
+            print(f"Loaded weak baseline input: {page_path}")
         page_qs = [q["text"] for q in questions_cfg["questions"] if q["page"] == rel_page]
         state = orchestrator.run_page(
             page=rel_page,
@@ -82,7 +90,7 @@ def main() -> None:
         )
         print(
             f"{rel_page} -> status={state.status} retries={state.retry_count}/{state.max_retries} "
-            f"run_id={state.run_id}"
+            f"run_id={state.run_id} trace_id={state.trace_id}"
         )
 
 
