@@ -1,0 +1,19 @@
+{
+  "run_date_utc": "2026-12-29",
+  "stack": {
+    "orchestrator": "google-adk 2.17.1 Workflow graph (BaseNode + Edge + InMemoryRunner)",
+    "protocol": "Official A2A Protocol v1.0 JSON-RPC (to_a2a() + a2a-sdk 1.4.1)",
+    "registry": "AWS Agent Registry (citeme-registry, ap-southeast-2, backend=aws)",
+    "llm_model": "openai/gpt-oss-20b (single model across all 5 pages)",
+    "observability": "Langfuse Cloud v5 (12 nested observations per trace)",
+    "input_source": "site/snapshots/baseline/pages/page-01..05.html (live site untouched)"
+  },
+  "control_pages_note": "page-06..page-10 intentionally NOT modified/rewritten (controlled comparison group).",
+  "runs": [
+    {"page": "pages/page-01.html", "run_id": "run_82b7d038", "seo_after": 100.0, "guard_allowed": true, "judge": "5.0/5.0/5.0/5.0/5.0", "retries": 0, "langfuse_observations": 12, "trace_id": "5e7e01bbd7f8304397e61ed494ede20b"},
+    {"page": "pages/page-02.html", "run_id": "run_98046c01", "seo_after": 100.0, "guard_allowed": true, "judge": "5.0/5.0/5.0/5.0/5.0", "retries": 0, "langfuse_observations": 12, "trace_id": "c1f2cd0b0ad9e72b64f65997544e3ed1"},
+    {"page": "pages/page-03.html", "run_id": "run_f69b6b36", "seo_after": 100.0, "guard_allowed": true, "judge": "5.0/5.0/5.0/5.0/5.0", "retries": 0, "langfuse_observations": 12, "trace_id": "4d3e00f0030056d9a7b84373c09add12"},
+    {"page": "pages/page-04.html", "run_id": "run_0fef6e12", "seo_after": 100.0, "guard_allowed": true, "judge": "5.0/5.0/5.0/5.0/5.0", "retries": 0, "langfuse_observations": 12, "trace_id": "fc9cbba697de7285f0cdac0725b2a039"},
+    {"page": "pages/page-05.html", "run_id": "run_5e1dab12", "seo_after": 100.0, "guard_allowed": true, "judge": "5.0/5.0/5.0/5.0/5.0", "retries": 0, "langfuse_observations": 12, "trace_id": "bd3c115babe5e4cdcce494b4ea8d06aa"}
+  ]
+}
